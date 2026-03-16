@@ -1,0 +1,17 @@
+{
+  "name": "LLM Expert Roadmap",
+  "short_name": "LLM Roadmap",
+  "description": "A comprehensive roadmap to become an LLM expert — with resources, projects, and progress tracking.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0f0f1a",
+  "theme_color": "#6c63ff",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

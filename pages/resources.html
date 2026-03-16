@@ -4,7 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resources — LLM Expert Roadmap</title>
+  <meta name="description" content="Curated books, courses, papers, tools, and community resources for learning LLMs.">
+  <meta property="og:title" content="Resources — LLM Expert Roadmap">
+  <meta property="og:description" content="Curated books, courses, papers, and tools for each stage of your LLM learning journey.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#6c63ff">
   <link rel="stylesheet" href="../css/style.css">
+<script>const t=localStorage.getItem('llm-roadmap-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');</script>
 </head>
 <body class="page-header">
 
@@ -21,6 +29,7 @@
     <li><a href="toolbox.html">Toolbox</a></li>
     <li><a href="../index.html#progress">Progress</a></li>
   </ul>
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
 </nav>
 
 <section id="resources">
@@ -33,6 +42,7 @@
     <span class="res-tab" data-filter="paper">📄 Papers</span>
     <span class="res-tab" data-filter="tool">🛠 Tools</span>
     <span class="res-tab" data-filter="community">👥 Community</span>
+    <span class="res-tab" data-filter="bookmarked">⭐ Bookmarked</span>
   </div>
   <div class="res-grid" id="resGrid">
 
@@ -64,6 +74,49 @@
       <p class="res-author">Sebastian Raschka</p>
       <p class="res-desc">Hands-on guide to building a GPT-like LLM from scratch with PyTorch.</p>
       <a class="res-link" href="https://www.manning.com/books/build-a-large-language-model-from-scratch" target="_blank" rel="noopener">Manning →</a>
+    </div>
+
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Natural Language Processing with Transformers</h4>
+      <p class="res-author">Lewis Tunstall, Leandro von Werra, Thomas Wolf</p>
+      <p class="res-desc">Practical guide to building NLP apps with Hugging Face — covers fine-tuning, summarization, QA, and deployment.</p>
+      <a class="res-link" href="https://www.oreilly.com/library/view/natural-language-processing/9781098136789/" target="_blank" rel="noopener">O'Reilly →</a>
+    </div>
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Hands-On Large Language Models</h4>
+      <p class="res-author">Jay Alammar & Maarten Grootendorst</p>
+      <p class="res-desc">Visual, intuitive deep-dive into LLM internals — embeddings, generation, fine-tuning, and semantic search.</p>
+      <a class="res-link" href="https://www.oreilly.com/library/view/hands-on-large-language/9781098150952/" target="_blank" rel="noopener">O'Reilly →</a>
+    </div>
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Designing Machine Learning Systems</h4>
+      <p class="res-author">Chip Huyen</p>
+      <p class="res-desc">End-to-end ML system design — data engineering, feature stores, deployment, monitoring. Applicable to LLM systems.</p>
+      <a class="res-link" href="https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/" target="_blank" rel="noopener">O'Reilly →</a>
+    </div>
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Mathematics for Machine Learning</h4>
+      <p class="res-author">Deisenroth, Faisal, Ong</p>
+      <p class="res-desc">Linear algebra, calculus, probability, and optimization — the math backbone for understanding Transformers. Free PDF.</p>
+      <a class="res-link" href="https://mml-book.github.io/" target="_blank" rel="noopener">mml-book.github.io →</a>
+    </div>
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Probabilistic Machine Learning (Vols 1 & 2)</h4>
+      <p class="res-author">Kevin P. Murphy</p>
+      <p class="res-desc">Comprehensive, rigorous coverage of modern ML from a probabilistic perspective. Free draft online.</p>
+      <a class="res-link" href="https://probml.github.io/pml-book/" target="_blank" rel="noopener">probml.github.io →</a>
+    </div>
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>The Hundred-Page Machine Learning Book</h4>
+      <p class="res-author">Andriy Burkov</p>
+      <p class="res-desc">Concise yet thorough ML primer — perfect for quick reference or refreshing fundamentals.</p>
+      <a class="res-link" href="http://themlbook.com/" target="_blank" rel="noopener">themlbook.com →</a>
     </div>
 
     <!-- COURSES -->
@@ -108,6 +161,63 @@
       <p class="res-author">The Full Stack</p>
       <p class="res-desc">Practical LLM application development — prompt engineering, RAG, deployment.</p>
       <a class="res-link" href="https://fullstackdeeplearning.com/llm-bootcamp/" target="_blank" rel="noopener">fullstackdeeplearning.com →</a>
+    </div>
+
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>DeepLearning.AI: ChatGPT Prompt Engineering</h4>
+      <p class="res-author">Andrew Ng & Isa Fulford</p>
+      <p class="res-desc">Short course on prompt engineering best practices — iterative development, summarizing, inferring, transforming.</p>
+      <a class="res-link" href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank" rel="noopener">deeplearning.ai →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>DeepLearning.AI: Finetuning Large Language Models</h4>
+      <p class="res-author">Sharon Zhou</p>
+      <p class="res-desc">Learn when and how to fine-tune LLMs — data preparation, training, evaluation.</p>
+      <a class="res-link" href="https://www.deeplearning.ai/short-courses/finetuning-large-language-models/" target="_blank" rel="noopener">deeplearning.ai →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>DeepLearning.AI: LangChain for LLM App Dev</h4>
+      <p class="res-author">Harrison Chase & Andrew Ng</p>
+      <p class="res-desc">Build LLM apps with chains, memory, agents, and evaluation using LangChain.</p>
+      <a class="res-link" href="https://www.deeplearning.ai/short-courses/langchain-for-llm-application-development/" target="_blank" rel="noopener">deeplearning.ai →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>Stanford CS324: Large Language Models</h4>
+      <p class="res-author">Stanford / Percy Liang, Tatsunori Hashimoto</p>
+      <p class="res-desc">Dedicated LLM course covering modeling, training, adaptation, and societal impact.</p>
+      <a class="res-link" href="https://stanford-cs324.github.io/winter2022/" target="_blank" rel="noopener">stanford-cs324 →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>MIT 6.S191: Introduction to Deep Learning</h4>
+      <p class="res-author">MIT / Alexander Amini</p>
+      <p class="res-desc">Fast-paced intro to deep learning — RNNs, Transformers, generative models with TensorFlow labs.</p>
+      <a class="res-link" href="http://introtodeeplearning.com/" target="_blank" rel="noopener">introtodeeplearning.com →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>CMU CS 11-711: Advanced NLP</h4>
+      <p class="res-author">CMU / Graham Neubig</p>
+      <p class="res-desc">Graduate-level NLP covering pre-training, generation, structured prediction, and multilingual models.</p>
+      <a class="res-link" href="https://phontron.com/class/anlp2024/" target="_blank" rel="noopener">phontron.com →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>Maxime Labonne: LLM Course</h4>
+      <p class="res-author">Maxime Labonne</p>
+      <p class="res-desc">Free, comprehensive LLM course on GitHub — architecture, pre-training, SFT, RLHF, quantization, and deployment.</p>
+      <a class="res-link" href="https://github.com/mlabonne/llm-course" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>DeepLearning.AI: Building Systems with ChatGPT</h4>
+      <p class="res-author">Andrew Ng & Isa Fulford</p>
+      <p class="res-desc">Build multi-step systems — classification, moderation, chain-of-thought, and evaluation pipelines.</p>
+      <a class="res-link" href="https://www.deeplearning.ai/short-courses/building-systems-with-chatgpt/" target="_blank" rel="noopener">deeplearning.ai →</a>
     </div>
 
     <!-- PAPERS -->
@@ -168,6 +278,133 @@
       <a class="res-link" href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">arXiv →</a>
     </div>
 
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>BERT: Pre-training of Deep Bidirectional Transformers</h4>
+      <p class="res-author">Devlin et al., 2018</p>
+      <p class="res-desc">Introduced masked language modeling and bidirectional pre-training. Revolutionized NLP benchmarks.</p>
+      <a class="res-link" href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Language Models are Unsupervised Multitask Learners (GPT-2)</h4>
+      <p class="res-author">Radford et al., 2019</p>
+      <p class="res-desc">Showed that scaling up language models yields zero-shot task transfer.</p>
+      <a class="res-link" href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener">OpenAI PDF →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Scaling Laws for Neural Language Models</h4>
+      <p class="res-author">Kaplan et al., 2020</p>
+      <p class="res-desc">Discovered power-law relationships between model size, data, compute, and loss.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Training Compute-Optimal LLMs (Chinchilla)</h4>
+      <p class="res-author">Hoffmann et al., 2022</p>
+      <p class="res-desc">Showed models should be trained on more data than previously thought. Reshaped LLM training budgets.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Chain-of-Thought Prompting</h4>
+      <p class="res-author">Wei et al., 2022</p>
+      <p class="res-desc">Demonstrated that step-by-step reasoning prompts dramatically improve LLM problem-solving.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Constitutional AI (CAI)</h4>
+      <p class="res-author">Bai et al., 2022</p>
+      <p class="res-desc">Anthropic's approach to self-supervised alignment using a set of principles (a "constitution").</p>
+      <a class="res-link" href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Llama 2: Open Foundation and Fine-Tuned Chat Models</h4>
+      <p class="res-author">Touvron et al., 2023</p>
+      <p class="res-desc">Detailed the training recipe for Llama 2, including RLHF alignment and safety tuning.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2307.09288" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Mistral 7B</h4>
+      <p class="res-author">Jiang et al., 2023</p>
+      <p class="res-desc">Efficient 7B model using sliding window attention and GQA, outperforming larger models.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2310.06825" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Switch Transformers (Mixture of Experts)</h4>
+      <p class="res-author">Fedus et al., 2022</p>
+      <p class="res-desc">Simplified MoE with top-1 routing — scale to trillions of parameters efficiently.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2101.03961" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>ReAct: Synergizing Reasoning and Acting</h4>
+      <p class="res-author">Yao et al., 2022</p>
+      <p class="res-desc">Interleaving reasoning traces with actions for grounded, tool-using LLM agents.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Tree of Thoughts</h4>
+      <p class="res-author">Yao et al., 2023</p>
+      <p class="res-desc">Extends chain-of-thought with deliberate search over reasoning paths using BFS/DFS.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>GQA: Grouped-Query Attention</h4>
+      <p class="res-author">Ainslie et al., 2023</p>
+      <p class="res-desc">Memory-efficient attention variant between MHA and MQA — used in Llama 2, Mistral, and beyond.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2305.13245" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>RoFormer: Rotary Position Embedding (RoPE)</h4>
+      <p class="res-author">Su et al., 2021</p>
+      <p class="res-desc">Elegant rotary position encoding used in LLaMA, Mistral, Qwen — enables length extrapolation.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Toolformer: LMs Can Teach Themselves to Use Tools</h4>
+      <p class="res-author">Schick et al., 2023</p>
+      <p class="res-desc">Trains LMs to decide when/how to call APIs (calculator, search, calendar) autonomously.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>GPTQ: Accurate Post-Training Quantization</h4>
+      <p class="res-author">Frantar et al., 2022</p>
+      <p class="res-desc">One-shot weight quantization to 3-4 bits with minimal accuracy loss. Foundational for local LLM deployment.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2210.17323" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Mamba: Linear-Time Sequence Modeling</h4>
+      <p class="res-author">Gu & Dao, 2023</p>
+      <p class="res-desc">Alternative to Transformers using selective state spaces — linear complexity, strong language modeling.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>DeepSeek-V2: A Strong, Economical MoE Model</h4>
+      <p class="res-author">DeepSeek AI, 2024</p>
+      <p class="res-desc">Multi-head latent attention + DeepSeekMoE — high efficiency MoE architecture with strong performance.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2405.04434" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>A Survey of Large Language Models</h4>
+      <p class="res-author">Zhao et al., 2023</p>
+      <p class="res-desc">Comprehensive 100+ page survey covering pre-training, alignment, utilization, and evaluation of LLMs.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2303.18223" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+
     <!-- TOOLS -->
     <div class="res-card type-tool" data-cat="tool">
       <span class="res-type">Tool</span>
@@ -203,6 +440,63 @@
       <p class="res-author">W&B</p>
       <p class="res-desc">Experiment tracking, model versioning, and ML ops platform.</p>
       <a class="res-link" href="https://wandb.ai/" target="_blank" rel="noopener">wandb.ai →</a>
+    </div>
+
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>Ollama</h4>
+      <p class="res-author">Ollama</p>
+      <p class="res-desc">Run LLMs locally with one command. Supports Llama, Mistral, Gemma, and more.</p>
+      <a class="res-link" href="https://ollama.com/" target="_blank" rel="noopener">ollama.com →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>llama.cpp</h4>
+      <p class="res-author">Georgi Gerganov</p>
+      <p class="res-desc">C/C++ inference engine for LLMs — runs quantized models on CPU/GPU with GGUF format.</p>
+      <a class="res-link" href="https://github.com/ggerganov/llama.cpp" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>Axolotl</h4>
+      <p class="res-author">OpenAccess AI Collective</p>
+      <p class="res-desc">Streamlined fine-tuning tool — supports LoRA, QLoRA, full fine-tune with YAML configs.</p>
+      <a class="res-link" href="https://github.com/axolotl-ai-cloud/axolotl" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>DeepSpeed</h4>
+      <p class="res-author">Microsoft</p>
+      <p class="res-desc">Deep learning optimization library — ZeRO stages, mixed-precision, pipeline parallelism for large-scale training.</p>
+      <a class="res-link" href="https://github.com/microsoft/DeepSpeed" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>Argilla</h4>
+      <p class="res-author">Argilla</p>
+      <p class="res-desc">Data curation platform for LLMs — label, curate, and build instruction datasets with human feedback.</p>
+      <a class="res-link" href="https://github.com/argilla-io/argilla" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>LitGPT</h4>
+      <p class="res-author">Lightning AI</p>
+      <p class="res-desc">Pre-train, fine-tune, and deploy 20+ LLM architectures with a unified, hackable codebase.</p>
+      <a class="res-link" href="https://github.com/Lightning-AI/litgpt" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>LM Studio</h4>
+      <p class="res-author">LM Studio</p>
+      <p class="res-desc">Desktop app for discovering, downloading, and running local LLMs with a ChatGPT-like UI.</p>
+      <a class="res-link" href="https://lmstudio.ai/" target="_blank" rel="noopener">lmstudio.ai →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>Gradio</h4>
+      <p class="res-author">Hugging Face</p>
+      <p class="res-desc">Build ML web demos in minutes — chatbots, image classifiers, and more with Python.</p>
+      <a class="res-link" href="https://www.gradio.app/" target="_blank" rel="noopener">gradio.app →</a>
     </div>
 
     <!-- COMMUNITY -->
@@ -254,6 +548,48 @@
       <p class="res-author">Community-curated</p>
       <p class="res-desc">Curated lists of LLM tools, papers, and resources kept up-to-date by the community.</p>
       <a class="res-link" href="https://github.com/Hannibal046/Awesome-LLM" target="_blank" rel="noopener">Awesome-LLM →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>The Batch Newsletter</h4>
+      <p class="res-author">Andrew Ng / DeepLearning.AI</p>
+      <p class="res-desc">Weekly AI newsletter — curated news, research summaries, and practical insights from Andrew Ng.</p>
+      <a class="res-link" href="https://www.deeplearning.ai/the-batch/" target="_blank" rel="noopener">deeplearning.ai →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Ahead of AI Newsletter</h4>
+      <p class="res-author">Sebastian Raschka</p>
+      <p class="res-desc">High-signal newsletter covering LLM research, fine-tuning techniques, and practical ML insights.</p>
+      <a class="res-link" href="https://magazine.sebastianraschka.com/" target="_blank" rel="noopener">sebastianraschka.com →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>EleutherAI</h4>
+      <p class="res-author">EleutherAI</p>
+      <p class="res-desc">Grassroots AI research lab — open-source models (GPT-NeoX, Pythia), datasets, and active Discord community.</p>
+      <a class="res-link" href="https://www.eleuther.ai/" target="_blank" rel="noopener">eleuther.ai →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>AI Explained (YouTube)</h4>
+      <p class="res-author">AI Explained</p>
+      <p class="res-desc">In-depth video explanations of the latest AI papers, benchmarks, and developments.</p>
+      <a class="res-link" href="https://www.youtube.com/@aiexplained-official" target="_blank" rel="noopener">YouTube →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Yannic Kilcher (YouTube)</h4>
+      <p class="res-author">Yannic Kilcher</p>
+      <p class="res-desc">Paper walkthroughs and ML news — one of the best channels for understanding new research.</p>
+      <a class="res-link" href="https://www.youtube.com/@YannicKilcher" target="_blank" rel="noopener">YouTube →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>r/MachineLearning</h4>
+      <p class="res-author">Reddit</p>
+      <p class="res-desc">The largest ML subreddit — paper discussions, research AMAs, and industry news.</p>
+      <a class="res-link" href="https://www.reddit.com/r/MachineLearning/" target="_blank" rel="noopener">Reddit →</a>
     </div>
   </div>
 </section>

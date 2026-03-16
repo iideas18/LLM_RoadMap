@@ -4,7 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LLM Expert Roadmap</title>
+<meta name="description" content="A comprehensive, structured roadmap from foundations to frontier research — become an LLM expert with curated resources, hands-on projects, and progress tracking.">
+<meta property="og:title" content="LLM Expert Roadmap">
+<meta property="og:description" content="Six progressive phases from ML foundations to frontier LLM research. Curated resources, projects, skills matrix & progress tracker.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="favicon.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LLM Expert Roadmap">
+<meta name="twitter:description" content="A structured roadmap to become an LLM expert — from math foundations to frontier research.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6c63ff">
 <link rel="stylesheet" href="css/style.css">
+<script>const t=localStorage.getItem('llm-roadmap-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');</script>
 </head>
 <body>
 
@@ -21,7 +33,17 @@
     <li><a href="pages/toolbox.html">Toolbox</a></li>
     <li><a href="#progress">Progress</a></li>
   </ul>
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
 </nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search topics, resources, projects…" autocomplete="off">
+    <button id="searchClose" class="search-close">✕</button>
+    <ul class="search-results" id="searchResults"></ul>
+  </div>
+</div>
 
 <!-- HERO -->
 <header class="hero">
@@ -29,6 +51,7 @@
     <h1>Become an <span class="highlight">LLM Expert</span></h1>
     <p>A comprehensive, structured roadmap from foundations to frontier research — with curated resources, hands-on projects, and progress tracking.</p>
     <a href="#roadmap" class="hero-btn">Explore the Roadmap ↓</a>
+    <button class="hero-search-btn" id="openSearch">🔍 Search topics…</button>
   </div>
   <div class="scroll-hint">⌄</div>
 </header>
@@ -75,10 +98,12 @@
   <div class="roadmap">
 
     <!-- PHASE 1 -->
-    <div class="phase phase-1">
+    <div class="phase phase-1" data-phase="1" data-checks="c1,c2,c3,c4">
       <div class="dot"></div>
       <span class="phase-num">Phase 1</span>
-      <h3>🔢 Mathematical & Programming Foundations</h3>
+      <div class="phase-progress-bar"><div class="phase-progress-fill" data-phase-bar="1"></div></div>
+      <h3 class="phase-title">🔢 Mathematical & Programming Foundations <span class="collapse-icon">▾</span></h3>
+      <div class="phase-body">
       <p class="duration">⏱ 2 – 3 months</p>
       <ul>
         <li><strong>Linear Algebra</strong> — vectors, matrices, eigendecomposition, SVD</li>
@@ -99,13 +124,29 @@
         <a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">📖 PyTorch Tutorials</a>
         <a href="https://github.com/karpathy/micrograd" target="_blank" rel="noopener">⭐ micrograd</a>
       </div>
+      <div class="related-resources">
+        <h4>📌 Related</h4>
+        <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">📚 Deep Learning (Goodfellow)</a>
+        <a href="https://d2l.ai/" target="_blank" rel="noopener">📚 Dive into Deep Learning</a>
+        <a href="https://mml-book.github.io/" target="_blank" rel="noopener">📚 Math for ML</a>
+        <a href="https://github.com/karpathy/micrograd" target="_blank" rel="noopener">🔨 Build a Neural Network (micrograd)</a>
+        <a href="https://pytorch.org/" target="_blank" rel="noopener">🧮 PyTorch</a>
+        <a href="https://course.fast.ai/" target="_blank" rel="noopener">🎓 Fast.ai Course</a>
+      </div>
+      <div class="phase-notes">
+        <button class="notes-toggle" data-note="phase1">📝 Study Notes ▾</button>
+        <textarea class="notes-area hidden" data-note-area="phase1" placeholder="Write your Phase 1 study notes here…"></textarea>
+      </div>
+      </div>
     </div>
 
     <!-- PHASE 2 -->
-    <div class="phase phase-2">
+    <div class="phase phase-2" data-phase="2" data-checks="c5,c6,c7,c8,c9,c10">
       <div class="dot"></div>
       <span class="phase-num">Phase 2</span>
-      <h3>📝 NLP Core Knowledge</h3>
+      <div class="phase-progress-bar"><div class="phase-progress-fill" data-phase-bar="2"></div></div>
+      <h3 class="phase-title">📝 NLP Core Knowledge <span class="collapse-icon">▾</span></h3>
+      <div class="phase-body">
       <p class="duration">⏱ 2 – 3 months</p>
       <ul>
         <li><strong>Text Preprocessing</strong> — tokenization (BPE, WordPiece, SentencePiece), stemming, lemmatization</li>
@@ -126,13 +167,29 @@
         <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">📄 Attention Is All You Need</a>
         <a href="https://github.com/google/sentencepiece" target="_blank" rel="noopener">⭐ SentencePiece</a>
       </div>
+      <div class="related-resources">
+        <h4>📌 Related</h4>
+        <a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">📚 Speech & Language Processing</a>
+        <a href="https://web.stanford.edu/class/cs224n/" target="_blank" rel="noopener">🎓 CS224N NLP with Deep Learning</a>
+        <a href="https://huggingface.co/learn/nlp-course" target="_blank" rel="noopener">🎓 HuggingFace NLP Course</a>
+        <a href="https://huggingface.co/learn/nlp-course/chapter3" target="_blank" rel="noopener">🔨 Sentiment Analysis with BERT</a>
+        <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">🔨 CLI Chatbot with Ollama</a>
+        <a href="https://github.com/karpathy/minbpe" target="_blank" rel="noopener">🔨 Build a BPE Tokenizer</a>
+      </div>
+      <div class="phase-notes">
+        <button class="notes-toggle" data-note="phase2">📝 Study Notes ▾</button>
+        <textarea class="notes-area hidden" data-note-area="phase2" placeholder="Write your Phase 2 study notes here…"></textarea>
+      </div>
+      </div>
     </div>
 
     <!-- PHASE 3 -->
-    <div class="phase phase-3">
+    <div class="phase phase-3" data-phase="3" data-checks="c11,c12,c13,c14">
       <div class="dot"></div>
       <span class="phase-num">Phase 3</span>
-      <h3>🏗️ LLM Architecture & Pre-training</h3>
+      <div class="phase-progress-bar"><div class="phase-progress-fill" data-phase-bar="3"></div></div>
+      <h3 class="phase-title">🏗️ LLM Architecture & Pre-training <span class="collapse-icon">▾</span></h3>
+      <div class="phase-body">
       <p class="duration">⏱ 3 – 4 months</p>
       <ul>
         <li><strong>Scaling Laws</strong> — Chinchilla, compute-optimal training, data vs parameters trade-off</li>
@@ -155,13 +212,30 @@
         <a href="https://github.com/microsoft/DeepSpeed" target="_blank" rel="noopener">⭐ DeepSpeed</a>
         <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">📺 Karpathy: Let's Build GPT</a>
       </div>
+      <div class="related-resources">
+        <h4>📌 Related</h4>
+        <a href="https://arxiv.org/abs/2302.13971" target="_blank" rel="noopener">📄 LLaMA Paper</a>
+        <a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">📄 FlashAttention Paper</a>
+        <a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">🎓 Karpathy: Zero to Hero</a>
+        <a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener">🔨 Build GPT from Scratch (nanoGPT)</a>
+        <a href="https://github.com/Lightning-AI/litgpt" target="_blank" rel="noopener">🔨 Pre-train a Language Model (LitGPT)</a>
+        <a href="https://github.com/microsoft/DeepSpeed" target="_blank" rel="noopener">🧮 DeepSpeed</a>
+        <a href="https://github.com/NVIDIA/Megatron-LM" target="_blank" rel="noopener">🧮 Megatron-LM</a>
+      </div>
+      <div class="phase-notes">
+        <button class="notes-toggle" data-note="phase3">📝 Study Notes ▾</button>
+        <textarea class="notes-area hidden" data-note-area="phase3" placeholder="Write your Phase 3 study notes here…"></textarea>
+      </div>
+      </div>
     </div>
 
     <!-- PHASE 4 -->
-    <div class="phase phase-4">
+    <div class="phase phase-4" data-phase="4" data-checks="c15,c16,c17">
       <div class="dot"></div>
       <span class="phase-num">Phase 4</span>
-      <h3>⚡ Fine-Tuning & Alignment</h3>
+      <div class="phase-progress-bar"><div class="phase-progress-fill" data-phase-bar="4"></div></div>
+      <h3 class="phase-title">⚡ Fine-Tuning & Alignment <span class="collapse-icon">▾</span></h3>
+      <div class="phase-body">
       <p class="duration">⏱ 2 – 3 months</p>
       <ul>
         <li><strong>Supervised Fine-Tuning (SFT)</strong> — instruction tuning, chat formatting, data quality</li>
@@ -185,13 +259,29 @@
         <a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">🚀 Unsloth</a>
         <a href="https://github.com/EleutherAI/lm-evaluation-harness" target="_blank" rel="noopener">📊 lm-eval-harness</a>
       </div>
+      <div class="related-resources">
+        <h4>📌 Related</h4>
+        <a href="pages/resources.html">📄 LoRA Paper</a>
+        <a href="pages/resources.html">📄 DPO Paper</a>
+        <a href="pages/resources.html">📄 InstructGPT / RLHF Paper</a>
+        <a href="pages/projects.html">🔨 Fine-Tune LLaMA with QLoRA</a>
+        <a href="pages/projects.html">🔨 Implement RLHF / DPO Alignment</a>
+        <a href="pages/toolbox.html">🧮 PEFT / TRL / Unsloth</a>
+      </div>
+      <div class="phase-notes">
+        <button class="notes-toggle" data-note="phase4">📝 Study Notes ▾</button>
+        <textarea class="notes-area hidden" data-note-area="phase4" placeholder="Write your Phase 4 study notes here…"></textarea>
+      </div>
+      </div>
     </div>
 
     <!-- PHASE 5 -->
-    <div class="phase phase-5">
+    <div class="phase phase-5" data-phase="5" data-checks="c18,c19,c20,c21">
       <div class="dot"></div>
       <span class="phase-num">Phase 5</span>
-      <h3>🚀 LLM Applications & Engineering</h3>
+      <div class="phase-progress-bar"><div class="phase-progress-fill" data-phase-bar="5"></div></div>
+      <h3 class="phase-title">🚀 LLM Applications & Engineering <span class="collapse-icon">▾</span></h3>
+      <div class="phase-body">
       <p class="duration">⏱ 3 – 4 months</p>
       <ul>
         <li><strong>Prompt Engineering</strong> — chain-of-thought, few-shot, self-consistency, tree-of-thought</li>
@@ -215,13 +305,31 @@
         <a href="https://github.com/stanfordnlp/dspy" target="_blank" rel="noopener">⭐ DSPy</a>
         <a href="https://github.com/NVIDIA/NeMo-Guardrails" target="_blank" rel="noopener">⭐ NeMo Guardrails</a>
       </div>
+      <div class="related-resources">
+        <h4>📌 Related</h4>
+        <a href="pages/resources.html">📄 RAG Paper (Lewis et al.)</a>
+        <a href="pages/resources.html">🎓 Full Stack LLM Bootcamp</a>
+        <a href="pages/projects.html">🔨 RAG Chatbot over Your Docs</a>
+        <a href="pages/projects.html">🔨 Multi-Tool AI Agent</a>
+        <a href="pages/projects.html">🔨 LLM-Powered Search Engine</a>
+        <a href="pages/projects.html">🔨 Deploy & Serve an LLM</a>
+        <a href="pages/toolbox.html">🔗 LangChain / LlamaIndex / DSPy</a>
+        <a href="pages/toolbox.html">🚀 vLLM / TensorRT-LLM</a>
+      </div>
+      <div class="phase-notes">
+        <button class="notes-toggle" data-note="phase5">📝 Study Notes ▾</button>
+        <textarea class="notes-area hidden" data-note-area="phase5" placeholder="Write your Phase 5 study notes here…"></textarea>
+      </div>
+      </div>
     </div>
 
     <!-- PHASE 6 -->
-    <div class="phase phase-6">
+    <div class="phase phase-6" data-phase="6" data-checks="c22,c23,c24,c25">
       <div class="dot"></div>
       <span class="phase-num">Phase 6</span>
-      <h3>🔬 Frontier Research & Specialization</h3>
+      <div class="phase-progress-bar"><div class="phase-progress-fill" data-phase-bar="6"></div></div>
+      <h3 class="phase-title">🔬 Frontier Research & Specialization <span class="collapse-icon">▾</span></h3>
+      <div class="phase-body">
       <p class="duration">⏱ Ongoing</p>
       <ul>
         <li><strong>Multimodal Models</strong> — vision-language (GPT-4V, LLaVA), audio, video understanding</li>
@@ -245,6 +353,19 @@
         <a href="https://www.anthropic.com/research" target="_blank" rel="noopener">📖 Anthropic Research</a>
         <a href="https://openai.com/research" target="_blank" rel="noopener">📖 OpenAI Research</a>
         <a href="https://arxiv.org/list/cs.CL/recent" target="_blank" rel="noopener">📄 arXiv cs.CL Latest</a>
+      </div>
+      <div class="related-resources">
+        <h4>📌 Related</h4>
+        <a href="pages/resources.html">📄 Mistral 7B / Mixtral Papers</a>
+        <a href="pages/resources.html">📖 Transformer Circuits (Anthropic)</a>
+        <a href="pages/resources.html">👥 arXiv cs.CL Latest</a>
+        <a href="pages/projects.html">🔨 Multimodal Vision-Language App</a>
+        <a href="pages/toolbox.html">🗄️ Vector DBs (Chroma, Qdrant, FAISS)</a>
+      </div>
+      <div class="phase-notes">
+        <button class="notes-toggle" data-note="phase6">📝 Study Notes ▾</button>
+        <textarea class="notes-area hidden" data-note-area="phase6" placeholder="Write your Phase 6 study notes here…"></textarea>
+      </div>
       </div>
     </div>
 
@@ -288,6 +409,12 @@
       </div>
     </div>
     <p style="color:var(--text-dim);font-size:.88rem;margin-bottom:1.2rem;">Check off milestones as you complete them. Progress is saved in your browser.</p>
+    <div class="progress-actions">
+      <button class="btn-sm" id="whatsNext">🎯 What's Next?</button>
+      <button class="btn-sm" id="exportProgress">📤 Export</button>
+      <button class="btn-sm" id="importProgress">📥 Import</button>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+    </div>
     <ul class="checklist" id="checklist">
       <li><input type="checkbox" data-id="c1"><span>Complete linear algebra & calculus review</span></li>
       <li><input type="checkbox" data-id="c2"><span>Finish Python & NumPy proficiency</span></li>
@@ -315,6 +442,17 @@
       <li><input type="checkbox" data-id="c24"><span>Contribute to an open-source LLM project</span></li>
       <li><input type="checkbox" data-id="c25"><span>Pre-train or deeply customize your own model</span></li>
     </ul>
+    <div class="time-tracker">
+      <h4>⏱ Study Time Tracker</h4>
+      <div class="time-grid">
+        <div class="time-item"><span>Phase 1</span><span class="time-val" data-time="1">0h 0m</span><button class="btn-timer" data-timer="1">▶</button></div>
+        <div class="time-item"><span>Phase 2</span><span class="time-val" data-time="2">0h 0m</span><button class="btn-timer" data-timer="2">▶</button></div>
+        <div class="time-item"><span>Phase 3</span><span class="time-val" data-time="3">0h 0m</span><button class="btn-timer" data-timer="3">▶</button></div>
+        <div class="time-item"><span>Phase 4</span><span class="time-val" data-time="4">0h 0m</span><button class="btn-timer" data-timer="4">▶</button></div>
+        <div class="time-item"><span>Phase 5</span><span class="time-val" data-time="5">0h 0m</span><button class="btn-timer" data-timer="5">▶</button></div>
+        <div class="time-item"><span>Phase 6</span><span class="time-val" data-time="6">0h 0m</span><button class="btn-timer" data-timer="6">▶</button></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -327,5 +465,22 @@
 
 <script src="js/mindmap.js"></script>
 <script src="js/app.js"></script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+
+<!-- Keyboard shortcuts help overlay -->
+<div class="kbd-overlay hidden" id="kbdOverlay">
+  <div class="kbd-box">
+    <h3>⌨️ Keyboard Shortcuts</h3>
+    <ul>
+      <li><kbd>/</kbd> or <kbd>Ctrl+K</kbd> — Open search</li>
+      <li><kbd>J</kbd> / <kbd>K</kbd> — Next / Previous section</li>
+      <li><kbd>T</kbd> — Toggle theme</li>
+      <li><kbd>N</kbd> — What's Next</li>
+      <li><kbd>?</kbd> — Show this help</li>
+      <li><kbd>Esc</kbd> — Close overlay</li>
+    </ul>
+    <button class="btn-sm" id="kbdClose">Close</button>
+  </div>
+</div>
 </body>
 </html>

@@ -4,7 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — LLM Expert Roadmap</title>
+  <meta name="description" content="12 hands-on projects from beginner to expert to solidify your LLM learning.">
+  <meta property="og:title" content="Projects — LLM Expert Roadmap">
+  <meta property="og:description" content="Build these 12 projects to master LLMs — from neural networks from scratch to pre-training your own model.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#6c63ff">
   <link rel="stylesheet" href="../css/style.css">
+<script>const t=localStorage.getItem('llm-roadmap-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');</script>
 </head>
 <body class="page-header">
 
@@ -21,6 +29,7 @@
     <li><a href="toolbox.html">Toolbox</a></li>
     <li><a href="../index.html#progress">Progress</a></li>
   </ul>
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
 </nav>
 
 <section id="projects">
@@ -179,6 +188,66 @@
         <a href="https://github.com/bentoml/OpenLLM" target="_blank" rel="noopener">⭐ OpenLLM</a>
         <a href="https://github.com/huggingface/text-generation-inference" target="_blank" rel="noopener">⭐ TGI</a>
         <a href="https://github.com/locustio/locust" target="_blank" rel="noopener">📊 Locust</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-beginner">Beginner</span>
+      <h4>🔤 Build a BPE Tokenizer from Scratch</h4>
+      <p class="project-phase">Phase 1–2 — Foundations</p>
+      <p>Implement Byte-Pair Encoding in Python. Understand how text becomes tokens — the first step in every LLM pipeline.</p>
+      <div class="project-links">
+        <a href="https://github.com/karpathy/minbpe" target="_blank" rel="noopener">⭐ minbpe</a>
+        <a href="https://www.youtube.com/watch?v=zduSFxRajkE" target="_blank" rel="noopener">📺 Karpathy Tokenizer</a>
+        <a href="https://huggingface.co/learn/nlp-course/chapter6" target="_blank" rel="noopener">📖 HF Tokenizers Ch6</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-intermediate">Intermediate</span>
+      <h4>📝 Text Summarization Pipeline</h4>
+      <p class="project-phase">Phase 2–3 — NLP + LLMs</p>
+      <p>Build an extractive + abstractive summarization system. Compare BART, T5, and Pegasus models on CNN/DailyMail.</p>
+      <div class="project-links">
+        <a href="https://huggingface.co/docs/transformers/tasks/summarization" target="_blank" rel="noopener">📖 HF Summarization</a>
+        <a href="https://huggingface.co/facebook/bart-large-cnn" target="_blank" rel="noopener">🤗 BART-CNN</a>
+        <a href="https://huggingface.co/datasets/cnn_dailymail" target="_blank" rel="noopener">📦 CNN/DailyMail</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-intermediate">Intermediate</span>
+      <h4>🧪 LLM Evaluation Benchmark Suite</h4>
+      <p class="project-phase">Phase 3–4 — Evaluation</p>
+      <p>Set up lm-evaluation-harness. Benchmark models on MMLU, HellaSwag, TruthfulQA. Compare base vs fine-tuned models.</p>
+      <div class="project-links">
+        <a href="https://github.com/EleutherAI/lm-evaluation-harness" target="_blank" rel="noopener">⭐ lm-eval-harness</a>
+        <a href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard" target="_blank" rel="noopener">📊 Open LLM Leaderboard</a>
+        <a href="https://github.com/lm-sys/FastChat" target="_blank" rel="noopener">⭐ FastChat (MT-Bench)</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-advanced">Advanced</span>
+      <h4>🧬 Knowledge Distillation: Teacher → Student</h4>
+      <p class="project-phase">Phase 4 — Optimization</p>
+      <p>Distill a large model into a smaller one. Implement logit matching and feature alignment. Measure quality vs speed trade-offs.</p>
+      <div class="project-links">
+        <a href="https://arxiv.org/abs/1503.02531" target="_blank" rel="noopener">📄 Hinton et al.</a>
+        <a href="https://huggingface.co/docs/transformers/tasks/knowledge_distillation" target="_blank" rel="noopener">📖 HF Distillation</a>
+        <a href="https://github.com/huggingface/distil-whisper" target="_blank" rel="noopener">⭐ Distil-Whisper</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-intermediate">Intermediate</span>
+      <h4>🔄 Prompt Engineering Playground</h4>
+      <p class="project-phase">Phase 2–5 — Prompting</p>
+      <p>Build a web UI to test prompt techniques: zero-shot, few-shot, CoT, ReAct, self-consistency. Side-by-side model comparisons.</p>
+      <div class="project-links">
+        <a href="https://github.com/gradio-app/gradio" target="_blank" rel="noopener">⭐ Gradio</a>
+        <a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">📖 Prompting Guide</a>
+        <a href="https://github.com/dair-ai/Prompt-Engineering-Guide" target="_blank" rel="noopener">⭐ DAIR.AI Guide</a>
       </div>
     </div>
 

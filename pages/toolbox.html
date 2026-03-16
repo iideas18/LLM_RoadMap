@@ -4,7 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Toolbox — LLM Expert Roadmap</title>
+  <meta name="description" content="Essential tools, frameworks, and libraries for LLM development.">
+  <meta property="og:title" content="Toolbox — LLM Expert Roadmap">
+  <meta property="og:description" content="PyTorch, HuggingFace, vLLM, LangChain and more — the essential LLM developer toolkit.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#6c63ff">
   <link rel="stylesheet" href="../css/style.css">
+<script>const t=localStorage.getItem('llm-roadmap-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');</script>
 </head>
 <body class="page-header">
 
@@ -21,6 +29,7 @@
     <li><a href="toolbox.html" class="active">Toolbox</a></li>
     <li><a href="../index.html#progress">Progress</a></li>
   </ul>
+  <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
 </nav>
 
 <section id="toolbox">
@@ -70,6 +79,28 @@
         <li><a href="https://github.com/microsoft/semantic-kernel" target="_blank" rel="noopener">Semantic Kernel</a> <span class="tool-tag">Microsoft</span></li>
         <li><a href="https://github.com/crewAIInc/crewAI" target="_blank" rel="noopener">CrewAI</a> <span class="tool-tag">Multi-Agent</span></li>
         <li><a href="https://github.com/gradio-app/gradio" target="_blank" rel="noopener">Gradio</a> / <a href="https://github.com/streamlit/streamlit" target="_blank" rel="noopener">Streamlit</a> <span class="tool-tag">UI</span></li>
+      </ul>
+    </div>
+    <div class="tool-cat">
+      <h4>📊 Evaluation & Monitoring</h4>
+      <ul class="tool-list">
+        <li><a href="https://github.com/EleutherAI/lm-evaluation-harness" target="_blank" rel="noopener">lm-evaluation-harness</a> <span class="tool-tag">Benchmarks</span></li>
+        <li><a href="https://wandb.ai/" target="_blank" rel="noopener">Weights & Biases</a> <span class="tool-tag">Tracking</span></li>
+        <li><a href="https://github.com/lm-sys/FastChat" target="_blank" rel="noopener">FastChat / MT-Bench</a> <span class="tool-tag">Chat Eval</span></li>
+        <li><a href="https://github.com/confident-ai/deepeval" target="_blank" rel="noopener">DeepEval</a> <span class="tool-tag">LLM Testing</span></li>
+        <li><a href="https://github.com/mlflow/mlflow" target="_blank" rel="noopener">MLflow</a> <span class="tool-tag">ML Ops</span></li>
+        <li><a href="https://github.com/argilla-io/argilla" target="_blank" rel="noopener">Argilla</a> <span class="tool-tag">Data Curation</span></li>
+      </ul>
+    </div>
+    <div class="tool-cat">
+      <h4>📐 Data & Tokenization</h4>
+      <ul class="tool-list">
+        <li><a href="https://github.com/huggingface/tokenizers" target="_blank" rel="noopener">HF Tokenizers</a> <span class="tool-tag">Fast</span></li>
+        <li><a href="https://github.com/google/sentencepiece" target="_blank" rel="noopener">SentencePiece</a> <span class="tool-tag">Google</span></li>
+        <li><a href="https://github.com/openai/tiktoken" target="_blank" rel="noopener">tiktoken</a> <span class="tool-tag">OpenAI</span></li>
+        <li><a href="https://huggingface.co/docs/datasets" target="_blank" rel="noopener">HF Datasets</a> <span class="tool-tag">Data Loading</span></li>
+        <li><a href="https://github.com/togethercomputer/RedPajama-Data" target="_blank" rel="noopener">RedPajama</a> <span class="tool-tag">Pre-train Data</span></li>
+        <li><a href="https://github.com/karpathy/minbpe" target="_blank" rel="noopener">minbpe</a> <span class="tool-tag">Learn BPE</span></li>
       </ul>
     </div>
   </div>

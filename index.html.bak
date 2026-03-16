@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Expert Roadmap</title>
+<style>
+  :root {
+    --bg: #0f0f1a;
+    --surface: #1a1a2e;
+    --surface2: #22223a;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --accent4: #f8d800;
+    --text: #e8e8f0;
+    --text-dim: #9999b3;
+    --border: #2a2a45;
+    --glow: rgba(108,99,255,0.25);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; transition: color .2s; }
+  a:hover { color: #8b85ff; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(15,15,26,.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 60px;
+  }
+  nav .logo { font-size:1.25rem; font-weight:700; }
+  nav .logo span { color: var(--accent); }
+  nav ul { list-style:none; display:flex; gap:1.5rem; }
+  nav ul li a { color:var(--text-dim); font-size:.9rem; transition:color .2s; }
+  nav ul li a:hover, nav ul li a.active { color:var(--accent); }
+  .hamburger { display:none; cursor:pointer; font-size:1.4rem; color:var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding: 6rem 2rem 4rem;
+    background: radial-gradient(ellipse at 50% 0%, rgba(108,99,255,.15) 0%, transparent 60%);
+    position: relative;
+  }
+  .hero h1 { font-size: clamp(2.2rem,5vw,4rem); font-weight:800; margin-bottom:1rem; }
+  .hero h1 .highlight { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { font-size:1.15rem; color:var(--text-dim); max-width:640px; margin:0 auto 2rem; }
+  .hero-btn {
+    display:inline-block; padding:.85rem 2.2rem; border-radius:50px;
+    background: linear-gradient(135deg, var(--accent), #8b85ff);
+    color:#fff; font-weight:600; font-size:1rem;
+    box-shadow: 0 4px 24px var(--glow); transition: transform .2s, box-shadow .2s;
+  }
+  .hero-btn:hover { transform:translateY(-2px); box-shadow: 0 8px 32px var(--glow); color:#fff; }
+  .scroll-hint {
+    position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+    animation: bounce 2s infinite; color:var(--text-dim); font-size:1.4rem;
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  /* ── SECTION ── */
+  section { padding: 5rem 2rem; max-width:1200px; margin:0 auto; }
+  .section-title {
+    font-size:2rem; font-weight:700; text-align:center; margin-bottom:.5rem;
+  }
+  .section-subtitle {
+    text-align:center; color:var(--text-dim); margin-bottom:3rem; font-size:1rem;
+  }
+
+  /* ── OVERVIEW ── */
+  .overview-grid {
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:1.5rem;
+  }
+  .overview-card {
+    background: var(--surface); border:1px solid var(--border); border-radius:16px;
+    padding:1.8rem; text-align:center; transition: transform .25s, border-color .25s;
+  }
+  .overview-card:hover { transform:translateY(-4px); border-color:var(--accent); }
+  .overview-card .icon { font-size:2.2rem; margin-bottom:.8rem; }
+  .overview-card h3 { font-size:1.05rem; margin-bottom:.4rem; }
+  .overview-card p { font-size:.85rem; color:var(--text-dim); }
+
+  /* ── ROADMAP TIMELINE ── */
+  .roadmap { position:relative; }
+  .roadmap::before {
+    content:''; position:absolute; left:50%; top:0; bottom:0;
+    width:3px; background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+    transform:translateX(-50%); border-radius:2px;
+  }
+  .phase {
+    position:relative; width:46%; margin-bottom:3rem;
+    padding:1.8rem; border-radius:16px;
+    background: var(--surface); border:1px solid var(--border);
+    transition: border-color .3s, box-shadow .3s;
+  }
+  .phase:hover { border-color:var(--accent); box-shadow: 0 0 30px var(--glow); }
+  .phase:nth-child(odd) { margin-left:4%; }
+  .phase:nth-child(even) { margin-left:50%; }
+  .phase .dot {
+    position:absolute; top:2rem; width:18px; height:18px;
+    border-radius:50%; border:3px solid var(--accent);
+    background: var(--bg);
+  }
+  .phase:nth-child(odd) .dot { right:-9px; transform:translateX(50%); }
+  .phase:nth-child(even) .dot { left:-9px; transform:translateX(-50%); }
+  .phase .phase-num {
+    display:inline-block; padding:.2rem .7rem; border-radius:20px;
+    font-size:.75rem; font-weight:700; margin-bottom:.6rem;
+  }
+  .phase h3 { font-size:1.15rem; margin-bottom:.5rem; }
+  .phase .duration { font-size:.8rem; color:var(--text-dim); margin-bottom:.8rem; }
+  .phase ul { padding-left:1.2rem; }
+  .phase li { font-size:.9rem; margin-bottom:.35rem; color:var(--text-dim); }
+  .phase li strong { color:var(--text); }
+  .phase .tag-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.8rem; }
+  .tag {
+    display:inline-block; padding:.15rem .55rem; border-radius:12px;
+    font-size:.72rem; font-weight:600; background: rgba(108,99,255,.15); color:var(--accent);
+  }
+  .phase-links {
+    display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem;
+    padding-top:.8rem; border-top:1px solid var(--border);
+  }
+  .phase-links a {
+    display:inline-flex; align-items:center; gap:.25rem;
+    padding:.25rem .6rem; border-radius:8px; font-size:.75rem; font-weight:600;
+    background:rgba(108,99,255,.08); color:var(--accent); border:1px solid rgba(108,99,255,.15);
+    transition: all .2s;
+  }
+  .phase-links a:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+  /* phase colors */
+  .phase-1 .phase-num { background: rgba(108,99,255,.2); color: var(--accent); }
+  .phase-2 .phase-num { background: rgba(67,233,123,.2); color: var(--accent3); }
+  .phase-3 .phase-num { background: rgba(255,101,132,.2); color: var(--accent2); }
+  .phase-4 .phase-num { background: rgba(248,216,0,.2); color: var(--accent4); }
+  .phase-5 .phase-num { background: rgba(108,99,255,.2); color: #a78bfa; }
+  .phase-6 .phase-num { background: rgba(67,233,123,.2); color: #34d399; }
+
+  /* ── RESOURCES ── */
+  .res-tabs { display:flex; justify-content:center; gap:.6rem; flex-wrap:wrap; margin-bottom:2rem; }
+  .res-tab {
+    padding:.5rem 1.2rem; border-radius:30px; cursor:pointer;
+    background:var(--surface); border:1px solid var(--border);
+    font-size:.88rem; color:var(--text-dim); transition: all .25s;
+  }
+  .res-tab:hover, .res-tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .res-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.2rem; }
+  .res-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:1.4rem; transition: transform .25s, border-color .25s;
+  }
+  .res-card:hover { transform:translateY(-3px); border-color:var(--accent); }
+  .res-card .res-type {
+    display:inline-block; padding:.15rem .5rem; border-radius:8px;
+    font-size:.7rem; font-weight:700; text-transform:uppercase; margin-bottom:.6rem;
+  }
+  .res-card h4 { font-size:1rem; margin-bottom:.3rem; }
+  .res-card .res-author { font-size:.82rem; color:var(--text-dim); margin-bottom:.5rem; }
+  .res-card .res-desc { font-size:.85rem; color:var(--text-dim); margin-bottom:.7rem; }
+  .res-card .res-link { font-size:.85rem; font-weight:600; }
+  .type-book .res-type { background:rgba(108,99,255,.15); color:var(--accent); }
+  .type-course .res-type { background:rgba(67,233,123,.15); color:var(--accent3); }
+  .type-paper .res-type { background:rgba(255,101,132,.15); color:var(--accent2); }
+  .type-tool .res-type { background:rgba(248,216,0,.15); color:var(--accent4); }
+  .type-community .res-type { background:rgba(167,139,250,.15); color:#a78bfa; }
+  .hidden { display:none !important; }
+
+  /* ── SKILLS MATRIX ── */
+  .skills-table-wrap { overflow-x:auto; }
+  .skills-table {
+    width:100%; border-collapse:collapse; background:var(--surface);
+    border-radius:14px; overflow:hidden;
+  }
+  .skills-table th, .skills-table td { padding:.9rem 1.1rem; text-align:left; font-size:.88rem; }
+  .skills-table th { background:var(--surface2); color:var(--text-dim); font-weight:600; text-transform:uppercase; font-size:.75rem; letter-spacing:.5px; }
+  .skills-table tr { border-bottom:1px solid var(--border); }
+  .skills-table tr:last-child { border-bottom:none; }
+  .skills-table td:first-child { font-weight:600; }
+  .bar-cell { width:180px; }
+  .bar-bg { background:var(--surface2); border-radius:6px; height:10px; position:relative; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:6px; transition:width 1s ease; }
+
+  /* ── PROJECTS ── */
+  .project-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.2rem; }
+  .project-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:1.5rem; transition: transform .25s, border-color .25s;
+  }
+  .project-card:hover { transform:translateY(-3px); border-color:var(--accent); }
+  .project-card .difficulty {
+    display:inline-block; padding:.15rem .55rem; border-radius:8px;
+    font-size:.72rem; font-weight:700; text-transform:uppercase; margin-bottom:.6rem;
+  }
+  .diff-beginner { background:rgba(67,233,123,.15); color:var(--accent3); }
+  .diff-intermediate { background:rgba(248,216,0,.15); color:var(--accent4); }
+  .diff-advanced { background:rgba(255,101,132,.15); color:var(--accent2); }
+  .diff-expert { background:rgba(167,139,250,.15); color:#a78bfa; }
+  .project-card h4 { margin-bottom:.4rem; }
+  .project-card p { font-size:.85rem; color:var(--text-dim); margin-bottom:.7rem; }
+  .project-links { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.2rem; }
+  .project-links a {
+    display:inline-flex; align-items:center; gap:.3rem;
+    padding:.3rem .7rem; border-radius:8px; font-size:.78rem; font-weight:600;
+    background:rgba(108,99,255,.1); color:var(--accent); border:1px solid rgba(108,99,255,.2);
+    transition: all .2s;
+  }
+  .project-links a:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .project-card .project-phase { font-size:.78rem; color:var(--text-dim); margin-bottom:.5rem; font-style:italic; }
+
+  /* ── TOOLBOX ── */
+  .tool-categories { display:flex; flex-wrap:wrap; gap:1.5rem; }
+  .tool-cat {
+    flex:1; min-width:280px; background:var(--surface); border:1px solid var(--border);
+    border-radius:14px; padding:1.5rem;
+  }
+  .tool-cat h4 { margin-bottom:.8rem; display:flex; align-items:center; gap:.5rem; }
+  .tool-list { list-style:none; }
+  .tool-list li {
+    padding:.45rem 0; border-bottom:1px solid var(--border);
+    font-size:.88rem; display:flex; justify-content:space-between; align-items:center;
+  }
+  .tool-list li:last-child { border-bottom:none; }
+  .tool-list li a { color:var(--text); transition:color .2s; }
+  .tool-list li a:hover { color:var(--accent); }
+  .tool-list .tool-tag {
+    font-size:.7rem; padding:.1rem .45rem; border-radius:8px;
+    background:rgba(108,99,255,.12); color:var(--accent);
+  }
+  .skills-table td a {
+    color:var(--accent); font-size:.78rem; text-decoration:none;
+  }
+  .skills-table td a:hover { text-decoration:underline; }
+
+  /* ── PROGRESS TRACKER ── */
+  .progress-section { background:var(--surface); border-radius:18px; padding:2.5rem; border:1px solid var(--border); }
+  .progress-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem; }
+  .progress-header h3 { font-size:1.3rem; }
+  .progress-overall { display:flex; align-items:center; gap:1rem; }
+  .progress-ring { width:64px; height:64px; }
+  .progress-ring circle { fill:none; stroke-width:6; }
+  .progress-ring .bg { stroke:var(--surface2); }
+  .progress-ring .fg { stroke:var(--accent); stroke-linecap:round; transition: stroke-dashoffset .8s ease; transform:rotate(-90deg); transform-origin:50% 50%; }
+  .progress-pct { font-size:1.6rem; font-weight:700; }
+  .checklist { list-style:none; }
+  .checklist li {
+    padding:.65rem .8rem; border-radius:10px; margin-bottom:.5rem;
+    display:flex; align-items:center; gap:.7rem; cursor:pointer;
+    transition: background .2s; font-size:.92rem;
+  }
+  .checklist li:hover { background:var(--surface2); }
+  .checklist input[type=checkbox] {
+    appearance:none; width:20px; height:20px; border:2px solid var(--border);
+    border-radius:5px; cursor:pointer; flex-shrink:0; transition: all .2s;
+    display:grid; place-content:center;
+  }
+  .checklist input[type=checkbox]:checked {
+    background:var(--accent); border-color:var(--accent);
+  }
+  .checklist input[type=checkbox]:checked::before {
+    content:'✓'; color:#fff; font-size:.75rem; font-weight:700;
+  }
+  .checklist li.done span { text-decoration:line-through; color:var(--text-dim); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align:center; padding:3rem 2rem; color:var(--text-dim);
+    font-size:.85rem; border-top:1px solid var(--border);
+  }
+
+  /* ── back-to-top ── */
+  .back-top {
+    position:fixed; bottom:2rem; right:2rem; width:44px; height:44px;
+    border-radius:50%; background:var(--accent); color:#fff;
+    display:none; place-content:center; font-size:1.2rem;
+    cursor:pointer; box-shadow:0 4px 16px var(--glow); z-index:90;
+    border:none; transition: transform .2s;
+  }
+  .back-top:hover { transform:scale(1.1); }
+  .back-top.show { display:grid; }
+
+  /* ── MINDMAP ── */
+  .mindmap-wrap {
+    position:relative; width:100%; overflow:hidden;
+    background: var(--surface); border:1px solid var(--border); border-radius:18px;
+    cursor:grab; user-select:none;
+  }
+  .mindmap-wrap:active { cursor:grabbing; }
+  .mindmap-canvas { display:block; width:100%; }
+  .mindmap-controls {
+    position:absolute; top:1rem; right:1rem; display:flex; flex-direction:column; gap:.4rem; z-index:5;
+  }
+  .mindmap-controls button {
+    width:36px; height:36px; border-radius:10px; border:1px solid var(--border);
+    background:var(--surface2); color:var(--text); font-size:1.1rem; cursor:pointer;
+    display:grid; place-content:center; transition: background .2s;
+  }
+  .mindmap-controls button:hover { background:var(--accent); color:#fff; }
+  .mindmap-legend {
+    display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; margin-top:1.2rem;
+  }
+  .mindmap-legend span {
+    display:flex; align-items:center; gap:.4rem; font-size:.82rem; color:var(--text-dim);
+  }
+  .mindmap-legend .dot-legend {
+    width:12px; height:12px; border-radius:50%; display:inline-block;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px) {
+    nav ul { display:none; position:absolute; top:60px; left:0; right:0; background:var(--surface); flex-direction:column; padding:1rem 2rem; gap:1rem; border-bottom:1px solid var(--border); }
+    nav ul.open { display:flex; }
+    .hamburger { display:block; }
+    .roadmap::before { left:1.2rem; }
+    .phase { width:calc(100% - 3rem); margin-left:2.5rem !important; }
+    .phase .dot { left:-1.3rem !important; right:auto !important; transform:translateX(-50%) !important; }
+    .res-grid { grid-template-columns:1fr; }
+    .project-grid { grid-template-columns:1fr; }
+    .tool-categories { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">🧠 <span>LLM</span> Roadmap</div>
+  <span class="hamburger" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</span>
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#mindmap">Mindmap</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#toolbox">Toolbox</a></li>
+    <li><a href="#progress">Progress</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div>
+    <h1>Become an <span class="highlight">LLM Expert</span></h1>
+    <p>A comprehensive, structured roadmap from foundations to frontier research — with curated resources, hands-on projects, and progress tracking.</p>
+    <a href="#roadmap" class="hero-btn">Explore the Roadmap ↓</a>
+  </div>
+  <div class="scroll-hint">⌄</div>
+</header>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <h2 class="section-title">Learning Overview</h2>
+  <p class="section-subtitle">Six progressive phases to take you from zero to LLM expert</p>
+  <div class="overview-grid">
+    <div class="overview-card"><div class="icon">📐</div><h3>Phase 1: Foundations</h3><p>Math, ML basics, & Python proficiency</p></div>
+    <div class="overview-card"><div class="icon">🔤</div><h3>Phase 2: NLP Core</h3><p>Classical NLP, embeddings, & Transformers</p></div>
+    <div class="overview-card"><div class="icon">🏗️</div><h3>Phase 3: LLM Architecture</h3><p>GPT, LLaMA, training pipelines & scaling</p></div>
+    <div class="overview-card"><div class="icon">⚡</div><h3>Phase 4: Fine-Tuning & Alignment</h3><p>RLHF, DPO, LoRA, data curation</p></div>
+    <div class="overview-card"><div class="icon">🚀</div><h3>Phase 5: Applications & Engineering</h3><p>RAG, agents, prompt engineering, deployment</p></div>
+    <div class="overview-card"><div class="icon">🔬</div><h3>Phase 6: Frontier Research</h3><p>Multimodal, reasoning, safety & beyond</p></div>
+  </div>
+</section>
+
+<!-- MINDMAP -->
+<section id="mindmap">
+  <h2 class="section-title">Interactive Mindmap</h2>
+  <p class="section-subtitle">Drag to pan, scroll to zoom, hover nodes for details</p>
+  <div class="mindmap-wrap" id="mindmapWrap">
+    <div class="mindmap-controls">
+      <button id="mmZoomIn" title="Zoom in">+</button>
+      <button id="mmZoomOut" title="Zoom out">−</button>
+      <button id="mmReset" title="Reset view">⟲</button>
+    </div>
+    <canvas class="mindmap-canvas" id="mindmapCanvas"></canvas>
+  </div>
+  <div class="mindmap-legend">
+    <span><i class="dot-legend" style="background:#6c63ff"></i> Core</span>
+    <span><i class="dot-legend" style="background:#ff6584"></i> Phase 1–2</span>
+    <span><i class="dot-legend" style="background:#43e97b"></i> Phase 3–4</span>
+    <span><i class="dot-legend" style="background:#f8d800"></i> Phase 5</span>
+    <span><i class="dot-legend" style="background:#a78bfa"></i> Phase 6</span>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <h2 class="section-title">The Roadmap</h2>
+  <p class="section-subtitle">Click each phase to expand details</p>
+  <div class="roadmap">
+
+    <!-- PHASE 1 -->
+    <div class="phase phase-1">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 1</span>
+      <h3>🔢 Mathematical & Programming Foundations</h3>
+      <p class="duration">⏱ 2 – 3 months</p>
+      <ul>
+        <li><strong>Linear Algebra</strong> — vectors, matrices, eigendecomposition, SVD</li>
+        <li><strong>Probability & Statistics</strong> — Bayes theorem, distributions, MLE, MAP</li>
+        <li><strong>Calculus & Optimization</strong> — gradients, chain rule, SGD, Adam</li>
+        <li><strong>Python Mastery</strong> — NumPy, pandas, matplotlib, Jupyter</li>
+        <li><strong>ML Fundamentals</strong> — regression, classification, bias-variance, cross-validation</li>
+        <li><strong>Deep Learning Basics</strong> — perceptrons, backprop, CNNs, RNNs, loss functions, regularization</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Linear Algebra</span><span class="tag">Probability</span><span class="tag">PyTorch</span><span class="tag">NumPy</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener">📺 3Blue1Brown Linear Algebra</a>
+        <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" target="_blank" rel="noopener">📺 3Blue1Brown Calculus</a>
+        <a href="https://cs229.stanford.edu/" target="_blank" rel="noopener">📖 Stanford CS229</a>
+        <a href="https://course.fast.ai/" target="_blank" rel="noopener">📖 Fast.ai</a>
+        <a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">📖 PyTorch Tutorials</a>
+        <a href="https://github.com/karpathy/micrograd" target="_blank" rel="noopener">⭐ micrograd</a>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase phase-2">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 2</span>
+      <h3>📝 NLP Core Knowledge</h3>
+      <p class="duration">⏱ 2 – 3 months</p>
+      <ul>
+        <li><strong>Text Preprocessing</strong> — tokenization (BPE, WordPiece, SentencePiece), stemming, lemmatization</li>
+        <li><strong>Word Embeddings</strong> — Word2Vec, GloVe, FastText</li>
+        <li><strong>Sequence Models</strong> — RNNs, LSTMs, GRUs, seq2seq, attention mechanism</li>
+        <li><strong>Transformers Deep Dive</strong> — self-attention, multi-head attention, positional encoding, layer norm</li>
+        <li><strong>Pre-trained Models</strong> — BERT, GPT-2, T5, encoder vs decoder vs encoder-decoder</li>
+        <li><strong>Hugging Face Ecosystem</strong> — Transformers lib, Tokenizers, Datasets, Model Hub</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Tokenization</span><span class="tag">Transformers</span><span class="tag">BERT</span><span class="tag">HuggingFace</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://web.stanford.edu/class/cs224n/" target="_blank" rel="noopener">📖 Stanford CS224N</a>
+        <a href="https://huggingface.co/learn/nlp-course" target="_blank" rel="noopener">📖 HF NLP Course</a>
+        <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">📖 Illustrated Transformer</a>
+        <a href="https://jalammar.github.io/illustrated-bert/" target="_blank" rel="noopener">📖 Illustrated BERT</a>
+        <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">📄 Attention Is All You Need</a>
+        <a href="https://github.com/google/sentencepiece" target="_blank" rel="noopener">⭐ SentencePiece</a>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase phase-3">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 3</span>
+      <h3>🏗️ LLM Architecture & Pre-training</h3>
+      <p class="duration">⏱ 3 – 4 months</p>
+      <ul>
+        <li><strong>Scaling Laws</strong> — Chinchilla, compute-optimal training, data vs parameters trade-off</li>
+        <li><strong>Modern Architectures</strong> — GPT-3/4, LLaMA, Mistral, Mixtral (MoE), Mamba (SSMs)</li>
+        <li><strong>Training Pipeline</strong> — data collection, cleaning, deduplication, curriculum learning</li>
+        <li><strong>Distributed Training</strong> — data parallelism, model parallelism, pipeline parallelism, ZeRO, FSDP</li>
+        <li><strong>Efficient Attention</strong> — FlashAttention, Multi-Query Attention, Grouped-Query Attention, RoPE, ALiBi</li>
+        <li><strong>Tokenizer Design</strong> — BPE variants, vocabulary size trade-offs, multilingual tokenization</li>
+        <li><strong>Infrastructure</strong> — GPU clusters, mixed-precision (FP16/BF16), checkpointing, Megatron-LM</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">GPT</span><span class="tag">LLaMA</span><span class="tag">Scaling Laws</span><span class="tag">FlashAttention</span><span class="tag">Distributed</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://arxiv.org/abs/2302.13971" target="_blank" rel="noopener">📄 LLaMA Paper</a>
+        <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">📄 Chinchilla Paper</a>
+        <a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">📄 FlashAttention</a>
+        <a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener">⭐ nanoGPT</a>
+        <a href="https://github.com/NVIDIA/Megatron-LM" target="_blank" rel="noopener">⭐ Megatron-LM</a>
+        <a href="https://github.com/microsoft/DeepSpeed" target="_blank" rel="noopener">⭐ DeepSpeed</a>
+        <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">📺 Karpathy: Let's Build GPT</a>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase phase-4">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 4</span>
+      <h3>⚡ Fine-Tuning & Alignment</h3>
+      <p class="duration">⏱ 2 – 3 months</p>
+      <ul>
+        <li><strong>Supervised Fine-Tuning (SFT)</strong> — instruction tuning, chat formatting, data quality</li>
+        <li><strong>RLHF</strong> — reward modeling, PPO, best practices</li>
+        <li><strong>DPO & Alternatives</strong> — Direct Preference Optimization, ORPO, KTO, SimPO</li>
+        <li><strong>Parameter-Efficient Methods</strong> — LoRA, QLoRA, prefix tuning, adapters, DoRA</li>
+        <li><strong>Data Engineering</strong> — synthetic data generation, data mixing, quality filtering</li>
+        <li><strong>Evaluation</strong> — perplexity, BLEU, ROUGE, MMLU, HumanEval, MT-Bench, Arena Elo</li>
+        <li><strong>Quantization</strong> — GPTQ, AWQ, GGUF, bitsandbytes, quantization-aware training</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">RLHF</span><span class="tag">DPO</span><span class="tag">LoRA</span><span class="tag">QLoRA</span><span class="tag">Evaluation</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">📄 LoRA Paper</a>
+        <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">📄 DPO Paper</a>
+        <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">📄 InstructGPT / RLHF</a>
+        <a href="https://huggingface.co/blog/rlhf" target="_blank" rel="noopener">📖 HF RLHF Guide</a>
+        <a href="https://github.com/huggingface/peft" target="_blank" rel="noopener">⭐ PEFT Library</a>
+        <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener">⭐ TRL Library</a>
+        <a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">🚀 Unsloth</a>
+        <a href="https://github.com/EleutherAI/lm-evaluation-harness" target="_blank" rel="noopener">📊 lm-eval-harness</a>
+      </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase phase-5">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 5</span>
+      <h3>🚀 LLM Applications & Engineering</h3>
+      <p class="duration">⏱ 3 – 4 months</p>
+      <ul>
+        <li><strong>Prompt Engineering</strong> — chain-of-thought, few-shot, self-consistency, tree-of-thought</li>
+        <li><strong>RAG Systems</strong> — chunking, vector databases, embedding models, re-ranking, hybrid search</li>
+        <li><strong>AI Agents</strong> — function calling, tool use, ReAct, planning, multi-agent systems</li>
+        <li><strong>Inference Optimization</strong> — KV-cache, speculative decoding, vLLM, TensorRT-LLM, continuous batching</li>
+        <li><strong>Serving & Deployment</strong> — API design, load balancing, monitoring, cost optimization</li>
+        <li><strong>Frameworks</strong> — LangChain, LlamaIndex, Semantic Kernel, DSPy, CrewAI</li>
+        <li><strong>Guardrails & Safety</strong> — content filtering, jailbreak prevention, output validation</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">RAG</span><span class="tag">Agents</span><span class="tag">vLLM</span><span class="tag">LangChain</span><span class="tag">Deployment</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">📖 Prompt Engineering Guide</a>
+        <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">📄 RAG Paper</a>
+        <a href="https://python.langchain.com/docs/tutorials/rag/" target="_blank" rel="noopener">📖 LangChain RAG Tutorial</a>
+        <a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">⭐ LangGraph</a>
+        <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener">⭐ LlamaIndex</a>
+        <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">⭐ vLLM</a>
+        <a href="https://github.com/stanfordnlp/dspy" target="_blank" rel="noopener">⭐ DSPy</a>
+        <a href="https://github.com/NVIDIA/NeMo-Guardrails" target="_blank" rel="noopener">⭐ NeMo Guardrails</a>
+      </div>
+    </div>
+
+    <!-- PHASE 6 -->
+    <div class="phase phase-6">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 6</span>
+      <h3>🔬 Frontier Research & Specialization</h3>
+      <p class="duration">⏱ Ongoing</p>
+      <ul>
+        <li><strong>Multimodal Models</strong> — vision-language (GPT-4V, LLaVA), audio, video understanding</li>
+        <li><strong>Reasoning & Planning</strong> — o1-style reasoning, chain-of-thought distillation, search + LLMs</li>
+        <li><strong>Long Context</strong> — context extension, ring attention, landmark attention, infinite context</li>
+        <li><strong>Efficient Models</strong> — distillation, pruning, NAS, small language models (SLMs)</li>
+        <li><strong>AI Safety & Alignment</strong> — Constitutional AI, RLAIF, interpretability, mechanistic interpretability</li>
+        <li><strong>Synthetic Data & Self-Improvement</strong> — self-play, self-instruct, evol-instruct</li>
+        <li><strong>World Models & Embodied AI</strong> — grounding, robotics integration, simulation</li>
+        <li><strong>Contributing to Open Source</strong> — publish papers, contribute to frameworks, build community</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Multimodal</span><span class="tag">Reasoning</span><span class="tag">Safety</span><span class="tag">Interpretability</span><span class="tag">Research</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://github.com/haotian-liu/LLaVA" target="_blank" rel="noopener">⭐ LLaVA</a>
+        <a href="https://arxiv.org/abs/2309.11495" target="_blank" rel="noopener">📄 Mistral 7B Paper</a>
+        <a href="https://arxiv.org/abs/2312.11805" target="_blank" rel="noopener">📄 Mixtral MoE Paper</a>
+        <a href="https://transformer-circuits.pub/" target="_blank" rel="noopener">📖 Transformer Circuits (Anthropic)</a>
+        <a href="https://github.com/nnsight/nnsight" target="_blank" rel="noopener">⭐ nnsight (Interp)</a>
+        <a href="https://www.anthropic.com/research" target="_blank" rel="noopener">📖 Anthropic Research</a>
+        <a href="https://openai.com/research" target="_blank" rel="noopener">📖 OpenAI Research</a>
+        <a href="https://arxiv.org/list/cs.CL/recent" target="_blank" rel="noopener">📄 arXiv cs.CL Latest</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <h2 class="section-title">Curated Resources</h2>
+  <p class="section-subtitle">Books, courses, papers, and tools for each stage</p>
+  <div class="res-tabs">
+    <span class="res-tab active" data-filter="all">All</span>
+    <span class="res-tab" data-filter="book">📚 Books</span>
+    <span class="res-tab" data-filter="course">🎓 Courses</span>
+    <span class="res-tab" data-filter="paper">📄 Papers</span>
+    <span class="res-tab" data-filter="tool">🛠 Tools</span>
+    <span class="res-tab" data-filter="community">👥 Community</span>
+  </div>
+  <div class="res-grid" id="resGrid">
+
+    <!-- BOOKS -->
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Deep Learning</h4>
+      <p class="res-author">Ian Goodfellow, Yoshua Bengio, Aaron Courville</p>
+      <p class="res-desc">The foundational textbook covering neural networks, optimization, and generative models.</p>
+      <a class="res-link" href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">deeplearningbook.org →</a>
+    </div>
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Speech and Language Processing</h4>
+      <p class="res-author">Dan Jurafsky & James H. Martin</p>
+      <p class="res-desc">Comprehensive NLP textbook — covers n-grams to Transformers. Free draft online.</p>
+      <a class="res-link" href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">Stanford SLP3 →</a>
+    </div>
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Dive into Deep Learning</h4>
+      <p class="res-author">Aston Zhang, Zachary Lipton, Mu Li, Alexander Smola</p>
+      <p class="res-desc">Interactive deep learning textbook with code in PyTorch, JAX, and TensorFlow.</p>
+      <a class="res-link" href="https://d2l.ai/" target="_blank" rel="noopener">d2l.ai →</a>
+    </div>
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Build a Large Language Model (From Scratch)</h4>
+      <p class="res-author">Sebastian Raschka</p>
+      <p class="res-desc">Hands-on guide to building a GPT-like LLM from scratch with PyTorch.</p>
+      <a class="res-link" href="https://www.manning.com/books/build-a-large-language-model-from-scratch" target="_blank" rel="noopener">Manning →</a>
+    </div>
+
+    <!-- COURSES -->
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>CS231n: Deep Learning for Computer Vision</h4>
+      <p class="res-author">Stanford / Andrej Karpathy (original)</p>
+      <p class="res-desc">Classic deep learning fundamentals — backprop, CNNs, training tips.</p>
+      <a class="res-link" href="https://cs231n.stanford.edu/" target="_blank" rel="noopener">cs231n.stanford.edu →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>CS224N: NLP with Deep Learning</h4>
+      <p class="res-author">Stanford / Christopher Manning</p>
+      <p class="res-desc">The gold-standard NLP course covering word vectors, Transformers, and LLMs.</p>
+      <a class="res-link" href="https://web.stanford.edu/class/cs224n/" target="_blank" rel="noopener">cs224n.stanford.edu →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>Andrej Karpathy: Neural Networks — Zero to Hero</h4>
+      <p class="res-author">Andrej Karpathy</p>
+      <p class="res-desc">Build a GPT from scratch in a video series. Superb for deep understanding.</p>
+      <a class="res-link" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">karpathy.ai →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>Fast.ai — Practical Deep Learning</h4>
+      <p class="res-author">Jeremy Howard</p>
+      <p class="res-desc">Top-down, practical approach to deep learning. Great for building intuition quickly.</p>
+      <a class="res-link" href="https://course.fast.ai/" target="_blank" rel="noopener">course.fast.ai →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>Hugging Face NLP Course</h4>
+      <p class="res-author">Hugging Face</p>
+      <p class="res-desc">Free, hands-on course covering the Transformers library and modern NLP tasks.</p>
+      <a class="res-link" href="https://huggingface.co/learn/nlp-course" target="_blank" rel="noopener">huggingface.co →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>Full Stack LLM Bootcamp</h4>
+      <p class="res-author">The Full Stack</p>
+      <p class="res-desc">Practical LLM application development — prompt engineering, RAG, deployment.</p>
+      <a class="res-link" href="https://fullstackdeeplearning.com/llm-bootcamp/" target="_blank" rel="noopener">fullstackdeeplearning.com →</a>
+    </div>
+
+    <!-- PAPERS -->
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Attention Is All You Need</h4>
+      <p class="res-author">Vaswani et al., 2017</p>
+      <p class="res-desc">The foundational Transformer paper. Required reading.</p>
+      <a class="res-link" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Language Models are Few-Shot Learners (GPT-3)</h4>
+      <p class="res-author">Brown et al., 2020</p>
+      <p class="res-desc">Demonstrated emergent in-context learning at scale.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Training language models to follow instructions (InstructGPT)</h4>
+      <p class="res-author">Ouyang et al., 2022</p>
+      <p class="res-desc">RLHF paper that shaped modern chatbot alignment.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>LLaMA: Open and Efficient Foundation LMs</h4>
+      <p class="res-author">Touvron et al., 2023</p>
+      <p class="res-desc">Meta's open-weight model family that catalyzed open-source LLM research.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2302.13971" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>LoRA: Low-Rank Adaptation of Large Language Models</h4>
+      <p class="res-author">Hu et al., 2021</p>
+      <p class="res-desc">Efficient fine-tuning by injecting trainable low-rank matrices.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Direct Preference Optimization (DPO)</h4>
+      <p class="res-author">Rafailov et al., 2023</p>
+      <p class="res-desc">Simplified alignment without a separate reward model.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Retrieval-Augmented Generation (RAG)</h4>
+      <p class="res-author">Lewis et al., 2020</p>
+      <p class="res-desc">Combining retrieval with generation for knowledge-intensive tasks.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>FlashAttention</h4>
+      <p class="res-author">Dao et al., 2022</p>
+      <p class="res-desc">IO-aware exact attention that is 2–4× faster and uses 5–20× less memory.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+
+    <!-- TOOLS -->
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>PyTorch</h4>
+      <p class="res-author">Meta AI</p>
+      <p class="res-desc">The dominant deep learning framework for research and production.</p>
+      <a class="res-link" href="https://pytorch.org/" target="_blank" rel="noopener">pytorch.org →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>Hugging Face Transformers</h4>
+      <p class="res-author">Hugging Face</p>
+      <p class="res-desc">State-of-the-art pretrained models with a unified API.</p>
+      <a class="res-link" href="https://huggingface.co/docs/transformers" target="_blank" rel="noopener">huggingface.co →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>vLLM</h4>
+      <p class="res-author">vLLM Team</p>
+      <p class="res-desc">High-throughput LLM serving engine with PagedAttention.</p>
+      <a class="res-link" href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>LangChain / LangGraph</h4>
+      <p class="res-author">LangChain AI</p>
+      <p class="res-desc">Framework for building LLM-powered applications and agents.</p>
+      <a class="res-link" href="https://www.langchain.com/" target="_blank" rel="noopener">langchain.com →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>Weights & Biases</h4>
+      <p class="res-author">W&B</p>
+      <p class="res-desc">Experiment tracking, model versioning, and ML ops platform.</p>
+      <a class="res-link" href="https://wandb.ai/" target="_blank" rel="noopener">wandb.ai →</a>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>r/LocalLLaMA</h4>
+      <p class="res-author">Reddit</p>
+      <p class="res-desc">Active community for open-source LLM news, benchmarks, and discussions.</p>
+      <a class="res-link" href="https://www.reddit.com/r/LocalLLaMA/" target="_blank" rel="noopener">Reddit →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Hugging Face Community</h4>
+      <p class="res-author">Hugging Face</p>
+      <p class="res-desc">Forums, Discord, and model hub — the epicenter of open-source AI.</p>
+      <a class="res-link" href="https://huggingface.co/join" target="_blank" rel="noopener">huggingface.co →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Papers With Code</h4>
+      <p class="res-author">Meta AI</p>
+      <p class="res-desc">Track state-of-the-art results, find implementations, and explore benchmarks.</p>
+      <a class="res-link" href="https://paperswithcode.com/" target="_blank" rel="noopener">paperswithcode.com →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Key Researchers to Follow</h4>
+      <p class="res-author">X / Twitter</p>
+      <p class="res-desc">@kaboré → @karpathy, @ylecun, @AndrewYNg, @rasbt (Sebastian Raschka), @srush_nlp, @_jasonwei — stay current with frontier research.</p>
+      <a class="res-link" href="https://x.com/karpathy" target="_blank" rel="noopener">@karpathy →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Chatbot Arena / LMSYS</h4>
+      <p class="res-author">LMSYS Org</p>
+      <p class="res-desc">Compare LLMs head-to-head. The gold standard for model evaluation with crowd-sourced Elo ratings.</p>
+      <a class="res-link" href="https://chat.lmsys.org/" target="_blank" rel="noopener">chat.lmsys.org →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Open LLM Leaderboard</h4>
+      <p class="res-author">Hugging Face</p>
+      <p class="res-desc">Track and compare open-source model performance across standard benchmarks.</p>
+      <a class="res-link" href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard" target="_blank" rel="noopener">HF Leaderboard →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Awesome LLM GitHub Lists</h4>
+      <p class="res-author">Community-curated</p>
+      <p class="res-desc">Curated lists of LLM tools, papers, and resources kept up-to-date by the community.</p>
+      <a class="res-link" href="https://github.com/Hannibal046/Awesome-LLM" target="_blank" rel="noopener">Awesome-LLM →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS MATRIX -->
+<section id="skills">
+  <h2 class="section-title">Skills Matrix</h2>
+  <p class="section-subtitle">Key competencies and their expected proficiency at each level</p>
+  <div class="skills-table-wrap">
+    <table class="skills-table">
+      <thead><tr><th>Skill</th><th>Beginner</th><th>Intermediate</th><th>Advanced</th><th>Expert</th><th class="bar-cell">Target</th></tr></thead>
+      <tbody>
+        <tr><td>Math for ML<br><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener">3B1B →</a></td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:75%;background:var(--accent)"></div></div></td></tr>
+        <tr><td>PyTorch / JAX<br><a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">Tutorials →</a></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:var(--accent3)"></div></div></td></tr>
+        <tr><td>Transformer Internals<br><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">Illustrated Guide →</a></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:var(--accent2)"></div></div></td></tr>
+        <tr><td>Training & Fine-tuning<br><a href="https://huggingface.co/blog/rlhf" target="_blank" rel="noopener">HF RLHF Guide →</a></td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:90%;background:var(--accent4)"></div></div></td></tr>
+        <tr><td>Prompt Engineering<br><a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">Prompting Guide →</a></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:var(--accent)"></div></div></td></tr>
+        <tr><td>RAG & Retrieval<br><a href="https://python.langchain.com/docs/tutorials/rag/" target="_blank" rel="noopener">LangChain RAG →</a></td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:85%;background:var(--accent3)"></div></div></td></tr>
+        <tr><td>Agent Systems<br><a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">LangGraph →</a></td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:85%;background:var(--accent2)"></div></div></td></tr>
+        <tr><td>MLOps & Deployment<br><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM →</a></td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:80%;background:var(--accent4)"></div></div></td></tr>
+        <tr><td>Research & Papers<br><a href="https://arxiv.org/list/cs.CL/recent" target="_blank" rel="noopener">arXiv cs.CL →</a></td><td>—</td><td>—</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:70%;background:var(--accent)"></div></div></td></tr>
+        <tr><td>Safety & Alignment<br><a href="https://transformer-circuits.pub/" target="_blank" rel="noopener">Transformer Circuits →</a></td><td>—</td><td>—</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:65%;background:var(--accent2)"></div></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title">Hands-On Projects</h2>
+  <p class="section-subtitle">Build these to solidify each phase</p>
+  <div class="project-grid">
+
+    <div class="project-card">
+      <span class="difficulty diff-beginner">Beginner</span>
+      <h4>🔢 Build a Neural Network from Scratch</h4>
+      <p class="project-phase">Phase 1 — Foundations</p>
+      <p>Implement a multi-layer perceptron in pure NumPy. Train on MNIST. Understand backprop at the math level.</p>
+      <div class="project-links">
+        <a href="https://github.com/karpathy/micrograd" target="_blank" rel="noopener">⭐ micrograd</a>
+        <a href="https://www.youtube.com/watch?v=VMj-3S1tku0" target="_blank" rel="noopener">📺 Karpathy Video</a>
+        <a href="https://github.com/zalandoresearch/fashion-mnist" target="_blank" rel="noopener">📦 Fashion-MNIST</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-beginner">Beginner</span>
+      <h4>📊 Sentiment Analysis with BERT</h4>
+      <p class="project-phase">Phase 2 — NLP Core</p>
+      <p>Fine-tune a BERT model on IMDB reviews. Full pipeline: data loading, tokenization, training, evaluation with HuggingFace.</p>
+      <div class="project-links">
+        <a href="https://huggingface.co/learn/nlp-course/chapter3" target="_blank" rel="noopener">📖 HF NLP Course Ch3</a>
+        <a href="https://github.com/huggingface/notebooks/blob/main/examples/text_classification.ipynb" target="_blank" rel="noopener">📓 HF Notebook</a>
+        <a href="https://huggingface.co/datasets/stanfordnlp/imdb" target="_blank" rel="noopener">📦 IMDB Dataset</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-intermediate">Intermediate</span>
+      <h4>🤖 Build GPT from Scratch</h4>
+      <p class="project-phase">Phase 2–3 — Transformers</p>
+      <p>Implement a GPT model in PyTorch following Karpathy's nanoGPT. Train on Shakespeare or OpenWebText.</p>
+      <div class="project-links">
+        <a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener">⭐ nanoGPT</a>
+        <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">📺 Let's build GPT</a>
+        <a href="https://github.com/karpathy/llm.c" target="_blank" rel="noopener">⭐ llm.c</a>
+        <a href="https://github.com/rasbt/LLMs-from-scratch" target="_blank" rel="noopener">📖 LLMs from Scratch</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-intermediate">Intermediate</span>
+      <h4>📚 RAG Chatbot over Your Docs</h4>
+      <p class="project-phase">Phase 5 — Applications</p>
+      <p>Build a retrieval-augmented chatbot. Chunk documents, embed with sentence-transformers, store in a vector DB, and query with an LLM.</p>
+      <div class="project-links">
+        <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener">⭐ LlamaIndex</a>
+        <a href="https://python.langchain.com/docs/tutorials/rag/" target="_blank" rel="noopener">📖 LangChain RAG Tutorial</a>
+        <a href="https://github.com/chroma-core/chroma" target="_blank" rel="noopener">⭐ ChromaDB</a>
+        <a href="https://docs.llamaindex.ai/en/stable/examples/" target="_blank" rel="noopener">📓 LlamaIndex Examples</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-advanced">Advanced</span>
+      <h4>⚡ Fine-Tune LLaMA / Mistral with QLoRA</h4>
+      <p class="project-phase">Phase 4 — Fine-Tuning</p>
+      <p>Fine-tune a 7B+ model on custom instruction data using QLoRA. Evaluate with lm-eval-harness. Serve with vLLM.</p>
+      <div class="project-links">
+        <a href="https://github.com/artidoro/qlora" target="_blank" rel="noopener">⭐ QLoRA Repo</a>
+        <a href="https://github.com/huggingface/peft" target="_blank" rel="noopener">⭐ HF PEFT</a>
+        <a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">🚀 Unsloth</a>
+        <a href="https://huggingface.co/blog/4bit-transformers-bitsandbytes" target="_blank" rel="noopener">📖 4-bit Guide</a>
+        <a href="https://github.com/EleutherAI/lm-evaluation-harness" target="_blank" rel="noopener">📊 lm-eval-harness</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-advanced">Advanced</span>
+      <h4>🛠️ Multi-Tool AI Agent</h4>
+      <p class="project-phase">Phase 5 — Agents</p>
+      <p>Build an agent that searches the web, writes code, calls APIs, and reasons over results. Implement ReAct or function-calling patterns.</p>
+      <div class="project-links">
+        <a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">⭐ LangGraph</a>
+        <a href="https://github.com/crewAIInc/crewAI" target="_blank" rel="noopener">⭐ CrewAI</a>
+        <a href="https://github.com/huggingface/smolagents" target="_blank" rel="noopener">⭐ smolagents</a>
+        <a href="https://python.langchain.com/docs/tutorials/agents/" target="_blank" rel="noopener">📖 Agents Tutorial</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-expert">Expert</span>
+      <h4>🏗️ Pre-train a Language Model</h4>
+      <p class="project-phase">Phase 3 — Pre-training</p>
+      <p>Curate data from CommonCrawl/RedPajama, build a BPE tokenizer, train a 100M–1B param model. Full distributed training pipeline.</p>
+      <div class="project-links">
+        <a href="https://github.com/karpathy/llm.c" target="_blank" rel="noopener">⭐ llm.c</a>
+        <a href="https://github.com/Lightning-AI/litgpt" target="_blank" rel="noopener">⭐ LitGPT</a>
+        <a href="https://github.com/huggingface/nanotron" target="_blank" rel="noopener">⭐ nanotron</a>
+        <a href="https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1" target="_blank" rel="noopener">📖 FineWeb Blog</a>
+        <a href="https://github.com/togethercomputer/RedPajama-Data" target="_blank" rel="noopener">📦 RedPajama</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-expert">Expert</span>
+      <h4>🔬 Implement RLHF / DPO Alignment</h4>
+      <p class="project-phase">Phase 4 — Alignment</p>
+      <p>Collect preference data, implement DPO/RLHF training with TRL, compare alignment quality vs SFT baseline on MT-Bench.</p>
+      <div class="project-links">
+        <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener">⭐ TRL Library</a>
+        <a href="https://huggingface.co/blog/dpo-trl" target="_blank" rel="noopener">📖 DPO with TRL</a>
+        <a href="https://huggingface.co/blog/rlhf" target="_blank" rel="noopener">📖 RLHF Guide</a>
+        <a href="https://github.com/OpenRLHF/OpenRLHF" target="_blank" rel="noopener">⭐ OpenRLHF</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-intermediate">Intermediate</span>
+      <h4>🔍 LLM-Powered Search Engine</h4>
+      <p class="project-phase">Phase 5 — Applications</p>
+      <p>Build a semantic search system: embed a corpus with sentence-transformers, index with FAISS/Qdrant, add LLM-powered answer synthesis.</p>
+      <div class="project-links">
+        <a href="https://github.com/facebookresearch/faiss" target="_blank" rel="noopener">⭐ FAISS</a>
+        <a href="https://github.com/qdrant/qdrant" target="_blank" rel="noopener">⭐ Qdrant</a>
+        <a href="https://www.sbert.net/" target="_blank" rel="noopener">📖 Sentence-Transformers</a>
+        <a href="https://github.com/deepset-ai/haystack" target="_blank" rel="noopener">⭐ Haystack</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-advanced">Advanced</span>
+      <h4>🖼️ Multimodal Vision-Language App</h4>
+      <p class="project-phase">Phase 6 — Research</p>
+      <p>Build an app using vision-language models (LLaVA, Qwen-VL). Support image Q&A, OCR, and visual reasoning.</p>
+      <div class="project-links">
+        <a href="https://github.com/haotian-liu/LLaVA" target="_blank" rel="noopener">⭐ LLaVA</a>
+        <a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" target="_blank" rel="noopener">🤗 Qwen2.5-VL</a>
+        <a href="https://github.com/gradio-app/gradio" target="_blank" rel="noopener">⭐ Gradio (UI)</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-beginner">Beginner</span>
+      <h4>💬 CLI Chatbot with Ollama</h4>
+      <p class="project-phase">Phase 2 — Getting Started</p>
+      <p>Run open-source LLMs locally with Ollama. Build a terminal chatbot with streaming, system prompts, and conversation memory.</p>
+      <div class="project-links">
+        <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">⭐ Ollama</a>
+        <a href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener">⭐ Open WebUI</a>
+        <a href="https://ollama.com/library" target="_blank" rel="noopener">📦 Model Library</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="difficulty diff-advanced">Advanced</span>
+      <h4>⚙️ Deploy & Serve an LLM in Production</h4>
+      <p class="project-phase">Phase 5 — Deployment</p>
+      <p>Quantize a model (GPTQ/AWQ), serve with vLLM behind an API, add monitoring with Prometheus + Grafana. Load-test with Locust.</p>
+      <div class="project-links">
+        <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">⭐ vLLM</a>
+        <a href="https://github.com/bentoml/OpenLLM" target="_blank" rel="noopener">⭐ OpenLLM</a>
+        <a href="https://github.com/huggingface/text-generation-inference" target="_blank" rel="noopener">⭐ TGI</a>
+        <a href="https://github.com/locustio/locust" target="_blank" rel="noopener">📊 Locust</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLBOX -->
+<section id="toolbox">
+  <h2 class="section-title">Essential Toolbox</h2>
+  <p class="section-subtitle">The tools and frameworks you'll use throughout your journey</p>
+  <div class="tool-categories">
+    <div class="tool-cat">
+      <h4>🧮 Frameworks & Libraries</h4>
+      <ul class="tool-list">
+        <li><a href="https://pytorch.org/" target="_blank" rel="noopener">PyTorch</a> <span class="tool-tag">Core</span></li>
+        <li><a href="https://huggingface.co/docs/transformers" target="_blank" rel="noopener">Hugging Face Transformers</a> <span class="tool-tag">Core</span></li>
+        <li><a href="https://github.com/jax-ml/jax" target="_blank" rel="noopener">JAX</a> / <a href="https://github.com/google/flax" target="_blank" rel="noopener">Flax</a> <span class="tool-tag">Research</span></li>
+        <li><a href="https://github.com/microsoft/DeepSpeed" target="_blank" rel="noopener">DeepSpeed</a> / <a href="https://github.com/NVIDIA/Megatron-LM" target="_blank" rel="noopener">Megatron-LM</a> <span class="tool-tag">Training</span></li>
+        <li><a href="https://github.com/huggingface/peft" target="_blank" rel="noopener">PEFT (LoRA, QLoRA)</a> <span class="tool-tag">Fine-tuning</span></li>
+        <li><a href="https://github.com/huggingface/trl" target="_blank" rel="noopener">TRL (Transformer RL)</a> <span class="tool-tag">RLHF</span></li>
+        <li><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">Unsloth</a> <span class="tool-tag">Fast Fine-tune</span></li>
+      </ul>
+    </div>
+    <div class="tool-cat">
+      <h4>🚀 Inference & Serving</h4>
+      <ul class="tool-list">
+        <li><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a> <span class="tool-tag">Serving</span></li>
+        <li><a href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener">TensorRT-LLM</a> <span class="tool-tag">NVIDIA</span></li>
+        <li><a href="https://github.com/ggerganov/llama.cpp" target="_blank" rel="noopener">llama.cpp</a> / <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">Ollama</a> <span class="tool-tag">Local</span></li>
+        <li><a href="https://github.com/huggingface/text-generation-inference" target="_blank" rel="noopener">Text Generation Inference</a> <span class="tool-tag">HF</span></li>
+        <li><a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener">SGLang</a> <span class="tool-tag">Fast</span></li>
+        <li><a href="https://github.com/triton-inference-server/server" target="_blank" rel="noopener">Triton Inference Server</a> <span class="tool-tag">Production</span></li>
+      </ul>
+    </div>
+    <div class="tool-cat">
+      <h4>🗄️ Data & Vector DBs</h4>
+      <ul class="tool-list">
+        <li><a href="https://github.com/chroma-core/chroma" target="_blank" rel="noopener">ChromaDB</a> <span class="tool-tag">Simple</span></li>
+        <li><a href="https://www.pinecone.io/" target="_blank" rel="noopener">Pinecone</a> <span class="tool-tag">Managed</span></li>
+        <li><a href="https://github.com/weaviate/weaviate" target="_blank" rel="noopener">Weaviate</a> <span class="tool-tag">Open Source</span></li>
+        <li><a href="https://github.com/milvus-io/milvus" target="_blank" rel="noopener">Milvus</a> <span class="tool-tag">Scalable</span></li>
+        <li><a href="https://github.com/qdrant/qdrant" target="_blank" rel="noopener">Qdrant</a> <span class="tool-tag">Fast</span></li>
+        <li><a href="https://github.com/facebookresearch/faiss" target="_blank" rel="noopener">FAISS</a> <span class="tool-tag">Meta</span></li>
+      </ul>
+    </div>
+    <div class="tool-cat">
+      <h4>🔗 App Frameworks</h4>
+      <ul class="tool-list">
+        <li><a href="https://github.com/langchain-ai/langchain" target="_blank" rel="noopener">LangChain</a> / <a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">LangGraph</a> <span class="tool-tag">Agents</span></li>
+        <li><a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener">LlamaIndex</a> <span class="tool-tag">RAG</span></li>
+        <li><a href="https://github.com/stanfordnlp/dspy" target="_blank" rel="noopener">DSPy</a> <span class="tool-tag">Programmatic</span></li>
+        <li><a href="https://github.com/microsoft/semantic-kernel" target="_blank" rel="noopener">Semantic Kernel</a> <span class="tool-tag">Microsoft</span></li>
+        <li><a href="https://github.com/crewAIInc/crewAI" target="_blank" rel="noopener">CrewAI</a> <span class="tool-tag">Multi-Agent</span></li>
+        <li><a href="https://github.com/gradio-app/gradio" target="_blank" rel="noopener">Gradio</a> / <a href="https://github.com/streamlit/streamlit" target="_blank" rel="noopener">Streamlit</a> <span class="tool-tag">UI</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS TRACKER -->
+<section id="progress">
+  <div class="progress-section">
+    <div class="progress-header">
+      <h3>📋 Progress Tracker</h3>
+      <div class="progress-overall">
+        <svg class="progress-ring" viewBox="0 0 80 80">
+          <circle class="bg" cx="40" cy="40" r="34"/>
+          <circle class="fg" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"/>
+        </svg>
+        <span class="progress-pct">0%</span>
+      </div>
+    </div>
+    <p style="color:var(--text-dim);font-size:.88rem;margin-bottom:1.2rem;">Check off milestones as you complete them. Progress is saved in your browser.</p>
+    <ul class="checklist" id="checklist">
+      <li><input type="checkbox" data-id="c1"><span>Complete linear algebra & calculus review</span></li>
+      <li><input type="checkbox" data-id="c2"><span>Finish Python & NumPy proficiency</span></li>
+      <li><input type="checkbox" data-id="c3"><span>Build a neural network from scratch (NumPy)</span></li>
+      <li><input type="checkbox" data-id="c4"><span>Complete PyTorch fundamentals</span></li>
+      <li><input type="checkbox" data-id="c5"><span>Study word embeddings (Word2Vec, GloVe)</span></li>
+      <li><input type="checkbox" data-id="c6"><span>Understand RNNs, LSTMs, and attention</span></li>
+      <li><input type="checkbox" data-id="c7"><span>Read "Attention Is All You Need" paper</span></li>
+      <li><input type="checkbox" data-id="c8"><span>Implement a Transformer from scratch</span></li>
+      <li><input type="checkbox" data-id="c9"><span>Fine-tune BERT on a classification task</span></li>
+      <li><input type="checkbox" data-id="c10"><span>Complete Karpathy's "Zero to Hero" series</span></li>
+      <li><input type="checkbox" data-id="c11"><span>Build GPT-2 from scratch in PyTorch</span></li>
+      <li><input type="checkbox" data-id="c12"><span>Study scaling laws (Chinchilla paper)</span></li>
+      <li><input type="checkbox" data-id="c13"><span>Understand distributed training (FSDP, DeepSpeed)</span></li>
+      <li><input type="checkbox" data-id="c14"><span>Study FlashAttention & efficient attention</span></li>
+      <li><input type="checkbox" data-id="c15"><span>Fine-tune a 7B model with LoRA/QLoRA</span></li>
+      <li><input type="checkbox" data-id="c16"><span>Understand RLHF and implement reward modeling</span></li>
+      <li><input type="checkbox" data-id="c17"><span>Study DPO and preference optimization</span></li>
+      <li><input type="checkbox" data-id="c18"><span>Master prompt engineering techniques</span></li>
+      <li><input type="checkbox" data-id="c19"><span>Build a RAG system with vector database</span></li>
+      <li><input type="checkbox" data-id="c20"><span>Build an AI agent with tool use</span></li>
+      <li><input type="checkbox" data-id="c21"><span>Deploy an LLM with vLLM or TGI</span></li>
+      <li><input type="checkbox" data-id="c22"><span>Study multimodal models (vision-language)</span></li>
+      <li><input type="checkbox" data-id="c23"><span>Read 20+ key LLM papers</span></li>
+      <li><input type="checkbox" data-id="c24"><span>Contribute to an open-source LLM project</span></li>
+      <li><input type="checkbox" data-id="c25"><span>Pre-train or deeply customize your own model</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>🧠 LLM Expert Roadmap — Keep learning, keep building. The field moves fast — so should you.</p>
+  <p style="margin-top:.5rem;">Last updated: March 2026</p>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0})">↑</button>
+
+<script>
+// ── MINDMAP ──
+(function(){
+  const canvas = document.getElementById('mindmapCanvas');
+  const wrap = document.getElementById('mindmapWrap');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+
+  // ── Node data ──
+  const COLORS = { core:'#6c63ff', p12:'#ff6584', p34:'#43e97b', p5:'#f8d800', p6:'#a78bfa' };
+  const nodes = [
+    // center
+    { id:'root', label:'LLM\nExpert', x:0, y:0, r:38, color:COLORS.core, font:16, children:['p1','p2','p3','p4','p5','p6'] },
+    // Phase 1
+    { id:'p1', label:'Phase 1\nFoundations', x:-420, y:-220, r:30, color:COLORS.p12, font:12,
+      children:['p1a','p1b','p1c','p1d'] },
+    { id:'p1a', label:'Linear Algebra\n& Calculus', x:-620, y:-340, r:22, color:COLORS.p12, font:10, children:[] },
+    { id:'p1b', label:'Probability\n& Statistics', x:-560, y:-160, r:22, color:COLORS.p12, font:10, children:[] },
+    { id:'p1c', label:'Python &\nNumPy', x:-340, y:-380, r:22, color:COLORS.p12, font:10, children:[] },
+    { id:'p1d', label:'ML\nFundamentals', x:-280, y:-130, r:22, color:COLORS.p12, font:10, children:[] },
+    // Phase 2
+    { id:'p2', label:'Phase 2\nNLP Core', x:-380, y:140, r:30, color:COLORS.p12, font:12,
+      children:['p2a','p2b','p2c','p2d'] },
+    { id:'p2a', label:'Tokenization\nBPE / WP', x:-600, y:60, r:22, color:COLORS.p12, font:10, children:[] },
+    { id:'p2b', label:'Word\nEmbeddings', x:-580, y:220, r:22, color:COLORS.p12, font:10, children:[] },
+    { id:'p2c', label:'Sequence\nModels', x:-340, y:310, r:22, color:COLORS.p12, font:10, children:[] },
+    { id:'p2d', label:'Transformers\nDeep Dive', x:-180, y:240, r:22, color:COLORS.p12, font:10, children:[] },
+    // Phase 3
+    { id:'p3', label:'Phase 3\nLLM Arch', x:0, y:-300, r:30, color:COLORS.p34, font:12,
+      children:['p3a','p3b','p3c','p3d'] },
+    { id:'p3a', label:'Scaling\nLaws', x:-160, y:-440, r:22, color:COLORS.p34, font:10, children:[] },
+    { id:'p3b', label:'GPT / LLaMA\nMistral', x:60, y:-460, r:22, color:COLORS.p34, font:10, children:[] },
+    { id:'p3c', label:'Distributed\nTraining', x:180, y:-380, r:22, color:COLORS.p34, font:10, children:[] },
+    { id:'p3d', label:'FlashAttention\nRoPE / MQA', x:-80, y:-200, r:22, color:COLORS.p34, font:10, children:[] },
+    // Phase 4
+    { id:'p4', label:'Phase 4\nFine-Tuning', x:380, y:-200, r:30, color:COLORS.p34, font:12,
+      children:['p4a','p4b','p4c','p4d'] },
+    { id:'p4a', label:'SFT &\nInstruct', x:520, y:-360, r:22, color:COLORS.p34, font:10, children:[] },
+    { id:'p4b', label:'RLHF &\nDPO', x:600, y:-200, r:22, color:COLORS.p34, font:10, children:[] },
+    { id:'p4c', label:'LoRA\nQLoRA', x:560, y:-60, r:22, color:COLORS.p34, font:10, children:[] },
+    { id:'p4d', label:'Evaluation\nBenchmarks', x:320, y:-380, r:22, color:COLORS.p34, font:10, children:[] },
+    // Phase 5
+    { id:'p5', label:'Phase 5\nApplications', x:400, y:120, r:30, color:COLORS.p5, font:12,
+      children:['p5a','p5b','p5c','p5d'] },
+    { id:'p5a', label:'Prompt\nEngineering', x:600, y:30, r:22, color:COLORS.p5, font:10, children:[] },
+    { id:'p5b', label:'RAG\nSystems', x:620, y:180, r:22, color:COLORS.p5, font:10, children:[] },
+    { id:'p5c', label:'AI Agents\nTool Use', x:540, y:300, r:22, color:COLORS.p5, font:10, children:[] },
+    { id:'p5d', label:'Inference\nvLLM / TRT', x:300, y:280, r:22, color:COLORS.p5, font:10, children:[] },
+    // Phase 6
+    { id:'p6', label:'Phase 6\nResearch', x:60, y:280, r:30, color:COLORS.p6, font:12,
+      children:['p6a','p6b','p6c','p6d'] },
+    { id:'p6a', label:'Multimodal\nVision+Lang', x:-120, y:380, r:22, color:COLORS.p6, font:10, children:[] },
+    { id:'p6b', label:'Reasoning\n& Planning', x:60, y:440, r:22, color:COLORS.p6, font:10, children:[] },
+    { id:'p6c', label:'Safety &\nAlignment', x:240, y:420, r:22, color:COLORS.p6, font:10, children:[] },
+    { id:'p6d', label:'Long Context\n& Efficiency', x:-40, y:170, r:22, color:COLORS.p6, font:10, children:[] },
+  ];
+
+  const nodeMap = {};
+  nodes.forEach(n => nodeMap[n.id] = n);
+
+  // edges from children
+  const edges = [];
+  nodes.forEach(n => n.children.forEach(cid => edges.push([n.id, cid])));
+
+  // ── Camera ──
+  let cam = { x:0, y:0, zoom:1 };
+  let dragging = false, dragStart = { x:0, y:0 }, camStart = { x:0, y:0 };
+  let hovered = null;
+
+  function resize() {
+    const w = wrap.clientWidth;
+    const h = Math.max(520, Math.min(700, window.innerHeight * 0.65));
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function worldToScreen(wx, wy) {
+    const cw = canvas.width / dpr, ch = canvas.height / dpr;
+    return {
+      x: cw/2 + (wx - cam.x) * cam.zoom,
+      y: ch/2 + (wy - cam.y) * cam.zoom
+    };
+  }
+  function screenToWorld(sx, sy) {
+    const cw = canvas.width / dpr, ch = canvas.height / dpr;
+    return {
+      x: (sx - cw/2) / cam.zoom + cam.x,
+      y: (sy - ch/2) / cam.zoom + cam.y
+    };
+  }
+
+  function draw() {
+    const cw = canvas.width / dpr, ch = canvas.height / dpr;
+    ctx.clearRect(0, 0, cw, ch);
+
+    // edges
+    edges.forEach(([aid,bid]) => {
+      const a = nodeMap[aid], b = nodeMap[bid];
+      const sa = worldToScreen(a.x, a.y), sb = worldToScreen(b.x, b.y);
+      ctx.save();
+      ctx.strokeStyle = b.color + '44';
+      ctx.lineWidth = 2 * cam.zoom;
+      ctx.beginPath();
+      // curved lines
+      const mx = (sa.x + sb.x) / 2, my = (sa.y + sb.y) / 2;
+      const dx = sb.x - sa.x, dy = sb.y - sa.y;
+      const cx = mx - dy * 0.12, cy = my + dx * 0.12;
+      ctx.moveTo(sa.x, sa.y);
+      ctx.quadraticCurveTo(cx, cy, sb.x, sb.y);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // nodes
+    nodes.forEach(n => {
+      const s = worldToScreen(n.x, n.y);
+      const r = n.r * cam.zoom;
+      const isHov = hovered === n.id;
+
+      // glow
+      if (isHov) {
+        ctx.save();
+        ctx.shadowColor = n.color;
+        ctx.shadowBlur = 25 * cam.zoom;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, r + 4*cam.zoom, 0, Math.PI*2);
+        ctx.fillStyle = n.color + '22';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // circle
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, r, 0, Math.PI*2);
+      const grad = ctx.createRadialGradient(s.x - r*0.3, s.y - r*0.3, r*0.1, s.x, s.y, r);
+      grad.addColorStop(0, n.color + (isHov?'ee':'cc'));
+      grad.addColorStop(1, n.color + (isHov?'aa':'66'));
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = n.color;
+      ctx.lineWidth = isHov ? 2.5 : 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      // label
+      const lines = n.label.split('\n');
+      const fsize = Math.max(8, n.font * cam.zoom);
+      ctx.save();
+      ctx.fillStyle = '#fff';
+      ctx.font = `600 ${fsize}px 'Segoe UI', system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const lh = fsize * 1.2;
+      const startY = s.y - (lines.length - 1) * lh / 2;
+      lines.forEach((line, i) => {
+        ctx.fillText(line, s.x, startY + i * lh);
+      });
+      ctx.restore();
+    });
+
+    // tooltip
+    if (hovered) {
+      const n = nodeMap[hovered];
+      if (n.children.length > 0) {
+        const s = worldToScreen(n.x, n.y);
+        const r = n.r * cam.zoom;
+        const txt = n.children.map(c => nodeMap[c].label.replace('\n',' ')).join('  •  ');
+        ctx.save();
+        ctx.font = `500 ${Math.max(10,11*cam.zoom)}px 'Segoe UI', system-ui, sans-serif`;
+        const tw = ctx.measureText(txt).width;
+        const px = 10, py = 6;
+        const bx = s.x - tw/2 - px, by = s.y + r + 12*cam.zoom;
+        ctx.fillStyle = '#1a1a2eee';
+        ctx.strokeStyle = n.color + '88';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, tw + px*2, 24*cam.zoom, 8);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ccc';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(txt, s.x, by + 12*cam.zoom);
+        ctx.restore();
+      }
+    }
+  }
+
+  // ── Interaction ──
+  function getMousePos(e) {
+    const rect = canvas.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+  function hitTest(mx, my) {
+    const w = screenToWorld(mx, my);
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      const dx = w.x - n.x, dy = w.y - n.y;
+      if (dx*dx + dy*dy <= n.r*n.r) return n.id;
+    }
+    return null;
+  }
+
+  canvas.addEventListener('mousedown', e => {
+    dragging = true;
+    dragStart = getMousePos(e);
+    camStart = { x:cam.x, y:cam.y };
+  });
+  canvas.addEventListener('mousemove', e => {
+    const p = getMousePos(e);
+    if (dragging) {
+      cam.x = camStart.x - (p.x - dragStart.x) / cam.zoom;
+      cam.y = camStart.y - (p.y - dragStart.y) / cam.zoom;
+      draw();
+    } else {
+      const h = hitTest(p.x, p.y);
+      if (h !== hovered) { hovered = h; canvas.style.cursor = h ? 'pointer' : 'grab'; draw(); }
+    }
+  });
+  canvas.addEventListener('mouseup', () => { dragging = false; });
+  canvas.addEventListener('mouseleave', () => { dragging = false; if(hovered){hovered=null;draw();} });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.12 : 0.89;
+    cam.zoom = Math.max(0.3, Math.min(3, cam.zoom * factor));
+    draw();
+  }, { passive:false });
+
+  // touch support
+  let lastTouchDist = 0;
+  canvas.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) {
+      dragging = true;
+      const t = e.touches[0];
+      const rect = canvas.getBoundingClientRect();
+      dragStart = { x: t.clientX - rect.left, y: t.clientY - rect.top };
+      camStart = { x:cam.x, y:cam.y };
+    } else if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      lastTouchDist = Math.sqrt(dx*dx + dy*dy);
+    }
+  }, {passive:true});
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (e.touches.length === 1 && dragging) {
+      const t = e.touches[0];
+      const rect = canvas.getBoundingClientRect();
+      const p = { x: t.clientX - rect.left, y: t.clientY - rect.top };
+      cam.x = camStart.x - (p.x - dragStart.x) / cam.zoom;
+      cam.y = camStart.y - (p.y - dragStart.y) / cam.zoom;
+      draw();
+    } else if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (lastTouchDist) {
+        cam.zoom = Math.max(0.3, Math.min(3, cam.zoom * (dist / lastTouchDist)));
+        draw();
+      }
+      lastTouchDist = dist;
+    }
+  }, {passive:false});
+  canvas.addEventListener('touchend', () => { dragging = false; lastTouchDist = 0; });
+
+  // buttons
+  document.getElementById('mmZoomIn').addEventListener('click', () => { cam.zoom = Math.min(3, cam.zoom * 1.25); draw(); });
+  document.getElementById('mmZoomOut').addEventListener('click', () => { cam.zoom = Math.max(0.3, cam.zoom * 0.8); draw(); });
+  document.getElementById('mmReset').addEventListener('click', () => { cam = {x:0,y:0,zoom:1}; draw(); });
+
+  window.addEventListener('resize', resize);
+  resize();
+})();
+
+// ── Resource filter tabs ──
+document.querySelectorAll('.res-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.res-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const f = tab.dataset.filter;
+    document.querySelectorAll('.res-card').forEach(c => {
+      c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f);
+    });
+  });
+});
+
+// ── Progress tracker (localStorage) ──
+const STORAGE_KEY = 'llm-roadmap-progress';
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+}
+function saveProgress(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+function updateProgressUI() {
+  const boxes = document.querySelectorAll('#checklist input[type=checkbox]');
+  const total = boxes.length;
+  const checked = [...boxes].filter(b => b.checked).length;
+  const pct = Math.round((checked / total) * 100);
+  document.querySelector('.progress-pct').textContent = pct + '%';
+  const circle = document.querySelector('.progress-ring .fg');
+  const circ = 2 * Math.PI * 34;
+  circle.style.strokeDashoffset = circ - (circ * pct / 100);
+  boxes.forEach(b => {
+    b.closest('li').classList.toggle('done', b.checked);
+  });
+}
+// init
+const saved = loadProgress();
+document.querySelectorAll('#checklist input[type=checkbox]').forEach(box => {
+  box.checked = !!saved[box.dataset.id];
+  box.addEventListener('change', () => {
+    const d = loadProgress();
+    d[box.dataset.id] = box.checked;
+    saveProgress(d);
+    updateProgressUI();
+  });
+});
+updateProgressUI();
+
+// ── Active nav highlight ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav ul li a');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 80;
+  sections.forEach(s => {
+    if (y >= s.offsetTop && y < s.offsetTop + s.offsetHeight) {
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + s.id));
+    }
+  });
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 600);
+});
+
+// ── Animate skill bars on scroll ──
+const observed = new Set();
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !observed.has(e.target)) {
+      observed.add(e.target);
+      e.target.querySelectorAll('.bar-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0';
+        requestAnimationFrame(() => { bar.style.width = w; });
+      });
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.skills-table').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toolbox — LLM Expert Roadmap</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-header">
+
+<nav>
+  <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none">🧠 <span>LLM</span> Roadmap</a></div>
+  <span class="hamburger">☰</span>
+  <ul>
+    <li><a href="../index.html#overview">Overview</a></li>
+    <li><a href="../index.html#mindmap">Mindmap</a></li>
+    <li><a href="../index.html#roadmap">Roadmap</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="../index.html#skills">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="toolbox.html" class="active">Toolbox</a></li>
+    <li><a href="../index.html#progress">Progress</a></li>
+  </ul>
+</nav>
+
+<section id="toolbox">
+  <h2 class="section-title">Essential Toolbox</h2>
+  <p class="section-subtitle">The tools and frameworks you'll use throughout your journey</p>
+  <div class="tool-categories">
+    <div class="tool-cat">
+      <h4>🧮 Frameworks & Libraries</h4>
+      <ul class="tool-list">
+        <li><a href="https://pytorch.org/" target="_blank" rel="noopener">PyTorch</a> <span class="tool-tag">Core</span></li>
+        <li><a href="https://huggingface.co/docs/transformers" target="_blank" rel="noopener">Hugging Face Transformers</a> <span class="tool-tag">Core</span></li>
+        <li><a href="https://github.com/jax-ml/jax" target="_blank" rel="noopener">JAX</a> / <a href="https://github.com/google/flax" target="_blank" rel="noopener">Flax</a> <span class="tool-tag">Research</span></li>
+        <li><a href="https://github.com/microsoft/DeepSpeed" target="_blank" rel="noopener">DeepSpeed</a> / <a href="https://github.com/NVIDIA/Megatron-LM" target="_blank" rel="noopener">Megatron-LM</a> <span class="tool-tag">Training</span></li>
+        <li><a href="https://github.com/huggingface/peft" target="_blank" rel="noopener">PEFT (LoRA, QLoRA)</a> <span class="tool-tag">Fine-tuning</span></li>
+        <li><a href="https://github.com/huggingface/trl" target="_blank" rel="noopener">TRL (Transformer RL)</a> <span class="tool-tag">RLHF</span></li>
+        <li><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">Unsloth</a> <span class="tool-tag">Fast Fine-tune</span></li>
+      </ul>
+    </div>
+    <div class="tool-cat">
+      <h4>🚀 Inference & Serving</h4>
+      <ul class="tool-list">
+        <li><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a> <span class="tool-tag">Serving</span></li>
+        <li><a href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener">TensorRT-LLM</a> <span class="tool-tag">NVIDIA</span></li>
+        <li><a href="https://github.com/ggerganov/llama.cpp" target="_blank" rel="noopener">llama.cpp</a> / <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">Ollama</a> <span class="tool-tag">Local</span></li>
+        <li><a href="https://github.com/huggingface/text-generation-inference" target="_blank" rel="noopener">Text Generation Inference</a> <span class="tool-tag">HF</span></li>
+        <li><a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener">SGLang</a> <span class="tool-tag">Fast</span></li>
+        <li><a href="https://github.com/triton-inference-server/server" target="_blank" rel="noopener">Triton Inference Server</a> <span class="tool-tag">Production</span></li>
+      </ul>
+    </div>
+    <div class="tool-cat">
+      <h4>🗄️ Data & Vector DBs</h4>
+      <ul class="tool-list">
+        <li><a href="https://github.com/chroma-core/chroma" target="_blank" rel="noopener">ChromaDB</a> <span class="tool-tag">Simple</span></li>
+        <li><a href="https://www.pinecone.io/" target="_blank" rel="noopener">Pinecone</a> <span class="tool-tag">Managed</span></li>
+        <li><a href="https://github.com/weaviate/weaviate" target="_blank" rel="noopener">Weaviate</a> <span class="tool-tag">Open Source</span></li>
+        <li><a href="https://github.com/milvus-io/milvus" target="_blank" rel="noopener">Milvus</a> <span class="tool-tag">Scalable</span></li>
+        <li><a href="https://github.com/qdrant/qdrant" target="_blank" rel="noopener">Qdrant</a> <span class="tool-tag">Fast</span></li>
+        <li><a href="https://github.com/facebookresearch/faiss" target="_blank" rel="noopener">FAISS</a> <span class="tool-tag">Meta</span></li>
+      </ul>
+    </div>
+    <div class="tool-cat">
+      <h4>🔗 App Frameworks</h4>
+      <ul class="tool-list">
+        <li><a href="https://github.com/langchain-ai/langchain" target="_blank" rel="noopener">LangChain</a> / <a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">LangGraph</a> <span class="tool-tag">Agents</span></li>
+        <li><a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener">LlamaIndex</a> <span class="tool-tag">RAG</span></li>
+        <li><a href="https://github.com/stanfordnlp/dspy" target="_blank" rel="noopener">DSPy</a> <span class="tool-tag">Programmatic</span></li>
+        <li><a href="https://github.com/microsoft/semantic-kernel" target="_blank" rel="noopener">Semantic Kernel</a> <span class="tool-tag">Microsoft</span></li>
+        <li><a href="https://github.com/crewAIInc/crewAI" target="_blank" rel="noopener">CrewAI</a> <span class="tool-tag">Multi-Agent</span></li>
+        <li><a href="https://github.com/gradio-app/gradio" target="_blank" rel="noopener">Gradio</a> / <a href="https://github.com/streamlit/streamlit" target="_blank" rel="noopener">Streamlit</a> <span class="tool-tag">UI</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🧠 LLM Expert Roadmap — Keep learning, keep building. The field moves fast — so should you.</p>
+  <p style="margin-top:.5rem;"><a href="../index.html" style="color:var(--accent)">← Back to Roadmap</a></p>
+</footer>
+
+<script src="../js/app.js"></script>
+</body>
+</html>

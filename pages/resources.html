@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources — LLM Expert Roadmap</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-header">
+
+<nav>
+  <div class="logo"><a href="../index.html" style="color:inherit;text-decoration:none">🧠 <span>LLM</span> Roadmap</a></div>
+  <span class="hamburger">☰</span>
+  <ul>
+    <li><a href="../index.html#overview">Overview</a></li>
+    <li><a href="../index.html#mindmap">Mindmap</a></li>
+    <li><a href="../index.html#roadmap">Roadmap</a></li>
+    <li><a href="resources.html" class="active">Resources</a></li>
+    <li><a href="../index.html#skills">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="toolbox.html">Toolbox</a></li>
+    <li><a href="../index.html#progress">Progress</a></li>
+  </ul>
+</nav>
+
+<section id="resources">
+  <h2 class="section-title">Curated Resources</h2>
+  <p class="section-subtitle">Books, courses, papers, and tools for each stage</p>
+  <div class="res-tabs">
+    <span class="res-tab active" data-filter="all">All</span>
+    <span class="res-tab" data-filter="book">📚 Books</span>
+    <span class="res-tab" data-filter="course">🎓 Courses</span>
+    <span class="res-tab" data-filter="paper">📄 Papers</span>
+    <span class="res-tab" data-filter="tool">🛠 Tools</span>
+    <span class="res-tab" data-filter="community">👥 Community</span>
+  </div>
+  <div class="res-grid" id="resGrid">
+
+    <!-- BOOKS -->
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Deep Learning</h4>
+      <p class="res-author">Ian Goodfellow, Yoshua Bengio, Aaron Courville</p>
+      <p class="res-desc">The foundational textbook covering neural networks, optimization, and generative models.</p>
+      <a class="res-link" href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">deeplearningbook.org →</a>
+    </div>
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Speech and Language Processing</h4>
+      <p class="res-author">Dan Jurafsky & James H. Martin</p>
+      <p class="res-desc">Comprehensive NLP textbook — covers n-grams to Transformers. Free draft online.</p>
+      <a class="res-link" href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">Stanford SLP3 →</a>
+    </div>
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Dive into Deep Learning</h4>
+      <p class="res-author">Aston Zhang, Zachary Lipton, Mu Li, Alexander Smola</p>
+      <p class="res-desc">Interactive deep learning textbook with code in PyTorch, JAX, and TensorFlow.</p>
+      <a class="res-link" href="https://d2l.ai/" target="_blank" rel="noopener">d2l.ai →</a>
+    </div>
+    <div class="res-card type-book" data-cat="book">
+      <span class="res-type">Book</span>
+      <h4>Build a Large Language Model (From Scratch)</h4>
+      <p class="res-author">Sebastian Raschka</p>
+      <p class="res-desc">Hands-on guide to building a GPT-like LLM from scratch with PyTorch.</p>
+      <a class="res-link" href="https://www.manning.com/books/build-a-large-language-model-from-scratch" target="_blank" rel="noopener">Manning →</a>
+    </div>
+
+    <!-- COURSES -->
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>CS231n: Deep Learning for Computer Vision</h4>
+      <p class="res-author">Stanford / Andrej Karpathy (original)</p>
+      <p class="res-desc">Classic deep learning fundamentals — backprop, CNNs, training tips.</p>
+      <a class="res-link" href="https://cs231n.stanford.edu/" target="_blank" rel="noopener">cs231n.stanford.edu →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>CS224N: NLP with Deep Learning</h4>
+      <p class="res-author">Stanford / Christopher Manning</p>
+      <p class="res-desc">The gold-standard NLP course covering word vectors, Transformers, and LLMs.</p>
+      <a class="res-link" href="https://web.stanford.edu/class/cs224n/" target="_blank" rel="noopener">cs224n.stanford.edu →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>Andrej Karpathy: Neural Networks — Zero to Hero</h4>
+      <p class="res-author">Andrej Karpathy</p>
+      <p class="res-desc">Build a GPT from scratch in a video series. Superb for deep understanding.</p>
+      <a class="res-link" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">karpathy.ai →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>Fast.ai — Practical Deep Learning</h4>
+      <p class="res-author">Jeremy Howard</p>
+      <p class="res-desc">Top-down, practical approach to deep learning. Great for building intuition quickly.</p>
+      <a class="res-link" href="https://course.fast.ai/" target="_blank" rel="noopener">course.fast.ai →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>Hugging Face NLP Course</h4>
+      <p class="res-author">Hugging Face</p>
+      <p class="res-desc">Free, hands-on course covering the Transformers library and modern NLP tasks.</p>
+      <a class="res-link" href="https://huggingface.co/learn/nlp-course" target="_blank" rel="noopener">huggingface.co →</a>
+    </div>
+    <div class="res-card type-course" data-cat="course">
+      <span class="res-type">Course</span>
+      <h4>Full Stack LLM Bootcamp</h4>
+      <p class="res-author">The Full Stack</p>
+      <p class="res-desc">Practical LLM application development — prompt engineering, RAG, deployment.</p>
+      <a class="res-link" href="https://fullstackdeeplearning.com/llm-bootcamp/" target="_blank" rel="noopener">fullstackdeeplearning.com →</a>
+    </div>
+
+    <!-- PAPERS -->
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Attention Is All You Need</h4>
+      <p class="res-author">Vaswani et al., 2017</p>
+      <p class="res-desc">The foundational Transformer paper. Required reading.</p>
+      <a class="res-link" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Language Models are Few-Shot Learners (GPT-3)</h4>
+      <p class="res-author">Brown et al., 2020</p>
+      <p class="res-desc">Demonstrated emergent in-context learning at scale.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Training language models to follow instructions (InstructGPT)</h4>
+      <p class="res-author">Ouyang et al., 2022</p>
+      <p class="res-desc">RLHF paper that shaped modern chatbot alignment.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>LLaMA: Open and Efficient Foundation LMs</h4>
+      <p class="res-author">Touvron et al., 2023</p>
+      <p class="res-desc">Meta's open-weight model family that catalyzed open-source LLM research.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2302.13971" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>LoRA: Low-Rank Adaptation of Large Language Models</h4>
+      <p class="res-author">Hu et al., 2021</p>
+      <p class="res-desc">Efficient fine-tuning by injecting trainable low-rank matrices.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Direct Preference Optimization (DPO)</h4>
+      <p class="res-author">Rafailov et al., 2023</p>
+      <p class="res-desc">Simplified alignment without a separate reward model.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>Retrieval-Augmented Generation (RAG)</h4>
+      <p class="res-author">Lewis et al., 2020</p>
+      <p class="res-desc">Combining retrieval with generation for knowledge-intensive tasks.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+    <div class="res-card type-paper" data-cat="paper">
+      <span class="res-type">Paper</span>
+      <h4>FlashAttention</h4>
+      <p class="res-author">Dao et al., 2022</p>
+      <p class="res-desc">IO-aware exact attention that is 2–4× faster and uses 5–20× less memory.</p>
+      <a class="res-link" href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">arXiv →</a>
+    </div>
+
+    <!-- TOOLS -->
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>PyTorch</h4>
+      <p class="res-author">Meta AI</p>
+      <p class="res-desc">The dominant deep learning framework for research and production.</p>
+      <a class="res-link" href="https://pytorch.org/" target="_blank" rel="noopener">pytorch.org →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>Hugging Face Transformers</h4>
+      <p class="res-author">Hugging Face</p>
+      <p class="res-desc">State-of-the-art pretrained models with a unified API.</p>
+      <a class="res-link" href="https://huggingface.co/docs/transformers" target="_blank" rel="noopener">huggingface.co →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>vLLM</h4>
+      <p class="res-author">vLLM Team</p>
+      <p class="res-desc">High-throughput LLM serving engine with PagedAttention.</p>
+      <a class="res-link" href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>LangChain / LangGraph</h4>
+      <p class="res-author">LangChain AI</p>
+      <p class="res-desc">Framework for building LLM-powered applications and agents.</p>
+      <a class="res-link" href="https://www.langchain.com/" target="_blank" rel="noopener">langchain.com →</a>
+    </div>
+    <div class="res-card type-tool" data-cat="tool">
+      <span class="res-type">Tool</span>
+      <h4>Weights & Biases</h4>
+      <p class="res-author">W&B</p>
+      <p class="res-desc">Experiment tracking, model versioning, and ML ops platform.</p>
+      <a class="res-link" href="https://wandb.ai/" target="_blank" rel="noopener">wandb.ai →</a>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>r/LocalLLaMA</h4>
+      <p class="res-author">Reddit</p>
+      <p class="res-desc">Active community for open-source LLM news, benchmarks, and discussions.</p>
+      <a class="res-link" href="https://www.reddit.com/r/LocalLLaMA/" target="_blank" rel="noopener">Reddit →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Hugging Face Community</h4>
+      <p class="res-author">Hugging Face</p>
+      <p class="res-desc">Forums, Discord, and model hub — the epicenter of open-source AI.</p>
+      <a class="res-link" href="https://huggingface.co/join" target="_blank" rel="noopener">huggingface.co →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Papers With Code</h4>
+      <p class="res-author">Meta AI</p>
+      <p class="res-desc">Track state-of-the-art results, find implementations, and explore benchmarks.</p>
+      <a class="res-link" href="https://paperswithcode.com/" target="_blank" rel="noopener">paperswithcode.com →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Key Researchers to Follow</h4>
+      <p class="res-author">X / Twitter</p>
+      <p class="res-desc">@karpathy, @ylecun, @AndrewYNg, @rasbt (Sebastian Raschka), @srush_nlp, @_jasonwei — stay current with frontier research.</p>
+      <a class="res-link" href="https://x.com/karpathy" target="_blank" rel="noopener">@karpathy →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Chatbot Arena / LMSYS</h4>
+      <p class="res-author">LMSYS Org</p>
+      <p class="res-desc">Compare LLMs head-to-head. The gold standard for model evaluation with crowd-sourced Elo ratings.</p>
+      <a class="res-link" href="https://chat.lmsys.org/" target="_blank" rel="noopener">chat.lmsys.org →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Open LLM Leaderboard</h4>
+      <p class="res-author">Hugging Face</p>
+      <p class="res-desc">Track and compare open-source model performance across standard benchmarks.</p>
+      <a class="res-link" href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard" target="_blank" rel="noopener">HF Leaderboard →</a>
+    </div>
+    <div class="res-card type-community" data-cat="community">
+      <span class="res-type">Community</span>
+      <h4>Awesome LLM GitHub Lists</h4>
+      <p class="res-author">Community-curated</p>
+      <p class="res-desc">Curated lists of LLM tools, papers, and resources kept up-to-date by the community.</p>
+      <a class="res-link" href="https://github.com/Hannibal046/Awesome-LLM" target="_blank" rel="noopener">Awesome-LLM →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🧠 LLM Expert Roadmap — Keep learning, keep building. The field moves fast — so should you.</p>
+  <p style="margin-top:.5rem;"><a href="../index.html" style="color:var(--accent)">← Back to Roadmap</a></p>
+</footer>
+
+<script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Expert Roadmap</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">🧠 <span>LLM</span> Roadmap</div>
+  <span class="hamburger">☰</span>
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#mindmap">Mindmap</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="pages/resources.html">Resources</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="pages/projects.html">Projects</a></li>
+    <li><a href="pages/toolbox.html">Toolbox</a></li>
+    <li><a href="#progress">Progress</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div>
+    <h1>Become an <span class="highlight">LLM Expert</span></h1>
+    <p>A comprehensive, structured roadmap from foundations to frontier research — with curated resources, hands-on projects, and progress tracking.</p>
+    <a href="#roadmap" class="hero-btn">Explore the Roadmap ↓</a>
+  </div>
+  <div class="scroll-hint">⌄</div>
+</header>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <h2 class="section-title">Learning Overview</h2>
+  <p class="section-subtitle">Six progressive phases to take you from zero to LLM expert</p>
+  <div class="overview-grid">
+    <div class="overview-card"><div class="icon">📐</div><h3>Phase 1: Foundations</h3><p>Math, ML basics, & Python proficiency</p></div>
+    <div class="overview-card"><div class="icon">🔤</div><h3>Phase 2: NLP Core</h3><p>Classical NLP, embeddings, & Transformers</p></div>
+    <div class="overview-card"><div class="icon">🏗️</div><h3>Phase 3: LLM Architecture</h3><p>GPT, LLaMA, training pipelines & scaling</p></div>
+    <div class="overview-card"><div class="icon">⚡</div><h3>Phase 4: Fine-Tuning & Alignment</h3><p>RLHF, DPO, LoRA, data curation</p></div>
+    <div class="overview-card"><div class="icon">🚀</div><h3>Phase 5: Applications & Engineering</h3><p>RAG, agents, prompt engineering, deployment</p></div>
+    <div class="overview-card"><div class="icon">🔬</div><h3>Phase 6: Frontier Research</h3><p>Multimodal, reasoning, safety & beyond</p></div>
+  </div>
+</section>
+
+<!-- MINDMAP -->
+<section id="mindmap">
+  <h2 class="section-title">Interactive Mindmap</h2>
+  <p class="section-subtitle">Drag to pan, scroll to zoom, hover nodes for details</p>
+  <div class="mindmap-wrap" id="mindmapWrap">
+    <div class="mindmap-controls">
+      <button id="mmZoomIn" title="Zoom in">+</button>
+      <button id="mmZoomOut" title="Zoom out">−</button>
+      <button id="mmReset" title="Reset view">⟲</button>
+    </div>
+    <canvas class="mindmap-canvas" id="mindmapCanvas"></canvas>
+  </div>
+  <div class="mindmap-legend">
+    <span><i class="dot-legend" style="background:#6c63ff"></i> Core</span>
+    <span><i class="dot-legend" style="background:#ff6584"></i> Phase 1–2</span>
+    <span><i class="dot-legend" style="background:#43e97b"></i> Phase 3–4</span>
+    <span><i class="dot-legend" style="background:#f8d800"></i> Phase 5</span>
+    <span><i class="dot-legend" style="background:#a78bfa"></i> Phase 6</span>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <h2 class="section-title">The Roadmap</h2>
+  <p class="section-subtitle">Click each phase to expand details</p>
+  <div class="roadmap">
+
+    <!-- PHASE 1 -->
+    <div class="phase phase-1">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 1</span>
+      <h3>🔢 Mathematical & Programming Foundations</h3>
+      <p class="duration">⏱ 2 – 3 months</p>
+      <ul>
+        <li><strong>Linear Algebra</strong> — vectors, matrices, eigendecomposition, SVD</li>
+        <li><strong>Probability & Statistics</strong> — Bayes theorem, distributions, MLE, MAP</li>
+        <li><strong>Calculus & Optimization</strong> — gradients, chain rule, SGD, Adam</li>
+        <li><strong>Python Mastery</strong> — NumPy, pandas, matplotlib, Jupyter</li>
+        <li><strong>ML Fundamentals</strong> — regression, classification, bias-variance, cross-validation</li>
+        <li><strong>Deep Learning Basics</strong> — perceptrons, backprop, CNNs, RNNs, loss functions, regularization</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Linear Algebra</span><span class="tag">Probability</span><span class="tag">PyTorch</span><span class="tag">NumPy</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener">📺 3Blue1Brown Linear Algebra</a>
+        <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" target="_blank" rel="noopener">📺 3Blue1Brown Calculus</a>
+        <a href="https://cs229.stanford.edu/" target="_blank" rel="noopener">📖 Stanford CS229</a>
+        <a href="https://course.fast.ai/" target="_blank" rel="noopener">📖 Fast.ai</a>
+        <a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">📖 PyTorch Tutorials</a>
+        <a href="https://github.com/karpathy/micrograd" target="_blank" rel="noopener">⭐ micrograd</a>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase phase-2">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 2</span>
+      <h3>📝 NLP Core Knowledge</h3>
+      <p class="duration">⏱ 2 – 3 months</p>
+      <ul>
+        <li><strong>Text Preprocessing</strong> — tokenization (BPE, WordPiece, SentencePiece), stemming, lemmatization</li>
+        <li><strong>Word Embeddings</strong> — Word2Vec, GloVe, FastText</li>
+        <li><strong>Sequence Models</strong> — RNNs, LSTMs, GRUs, seq2seq, attention mechanism</li>
+        <li><strong>Transformers Deep Dive</strong> — self-attention, multi-head attention, positional encoding, layer norm</li>
+        <li><strong>Pre-trained Models</strong> — BERT, GPT-2, T5, encoder vs decoder vs encoder-decoder</li>
+        <li><strong>Hugging Face Ecosystem</strong> — Transformers lib, Tokenizers, Datasets, Model Hub</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Tokenization</span><span class="tag">Transformers</span><span class="tag">BERT</span><span class="tag">HuggingFace</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://web.stanford.edu/class/cs224n/" target="_blank" rel="noopener">📖 Stanford CS224N</a>
+        <a href="https://huggingface.co/learn/nlp-course" target="_blank" rel="noopener">📖 HF NLP Course</a>
+        <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">📖 Illustrated Transformer</a>
+        <a href="https://jalammar.github.io/illustrated-bert/" target="_blank" rel="noopener">📖 Illustrated BERT</a>
+        <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">📄 Attention Is All You Need</a>
+        <a href="https://github.com/google/sentencepiece" target="_blank" rel="noopener">⭐ SentencePiece</a>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase phase-3">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 3</span>
+      <h3>🏗️ LLM Architecture & Pre-training</h3>
+      <p class="duration">⏱ 3 – 4 months</p>
+      <ul>
+        <li><strong>Scaling Laws</strong> — Chinchilla, compute-optimal training, data vs parameters trade-off</li>
+        <li><strong>Modern Architectures</strong> — GPT-3/4, LLaMA, Mistral, Mixtral (MoE), Mamba (SSMs)</li>
+        <li><strong>Training Pipeline</strong> — data collection, cleaning, deduplication, curriculum learning</li>
+        <li><strong>Distributed Training</strong> — data parallelism, model parallelism, pipeline parallelism, ZeRO, FSDP</li>
+        <li><strong>Efficient Attention</strong> — FlashAttention, Multi-Query Attention, Grouped-Query Attention, RoPE, ALiBi</li>
+        <li><strong>Tokenizer Design</strong> — BPE variants, vocabulary size trade-offs, multilingual tokenization</li>
+        <li><strong>Infrastructure</strong> — GPU clusters, mixed-precision (FP16/BF16), checkpointing, Megatron-LM</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">GPT</span><span class="tag">LLaMA</span><span class="tag">Scaling Laws</span><span class="tag">FlashAttention</span><span class="tag">Distributed</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://arxiv.org/abs/2302.13971" target="_blank" rel="noopener">📄 LLaMA Paper</a>
+        <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">📄 Chinchilla Paper</a>
+        <a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">📄 FlashAttention</a>
+        <a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener">⭐ nanoGPT</a>
+        <a href="https://github.com/NVIDIA/Megatron-LM" target="_blank" rel="noopener">⭐ Megatron-LM</a>
+        <a href="https://github.com/microsoft/DeepSpeed" target="_blank" rel="noopener">⭐ DeepSpeed</a>
+        <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">📺 Karpathy: Let's Build GPT</a>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase phase-4">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 4</span>
+      <h3>⚡ Fine-Tuning & Alignment</h3>
+      <p class="duration">⏱ 2 – 3 months</p>
+      <ul>
+        <li><strong>Supervised Fine-Tuning (SFT)</strong> — instruction tuning, chat formatting, data quality</li>
+        <li><strong>RLHF</strong> — reward modeling, PPO, best practices</li>
+        <li><strong>DPO & Alternatives</strong> — Direct Preference Optimization, ORPO, KTO, SimPO</li>
+        <li><strong>Parameter-Efficient Methods</strong> — LoRA, QLoRA, prefix tuning, adapters, DoRA</li>
+        <li><strong>Data Engineering</strong> — synthetic data generation, data mixing, quality filtering</li>
+        <li><strong>Evaluation</strong> — perplexity, BLEU, ROUGE, MMLU, HumanEval, MT-Bench, Arena Elo</li>
+        <li><strong>Quantization</strong> — GPTQ, AWQ, GGUF, bitsandbytes, quantization-aware training</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">RLHF</span><span class="tag">DPO</span><span class="tag">LoRA</span><span class="tag">QLoRA</span><span class="tag">Evaluation</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">📄 LoRA Paper</a>
+        <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">📄 DPO Paper</a>
+        <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">📄 InstructGPT / RLHF</a>
+        <a href="https://huggingface.co/blog/rlhf" target="_blank" rel="noopener">📖 HF RLHF Guide</a>
+        <a href="https://github.com/huggingface/peft" target="_blank" rel="noopener">⭐ PEFT Library</a>
+        <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener">⭐ TRL Library</a>
+        <a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">🚀 Unsloth</a>
+        <a href="https://github.com/EleutherAI/lm-evaluation-harness" target="_blank" rel="noopener">📊 lm-eval-harness</a>
+      </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase phase-5">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 5</span>
+      <h3>🚀 LLM Applications & Engineering</h3>
+      <p class="duration">⏱ 3 – 4 months</p>
+      <ul>
+        <li><strong>Prompt Engineering</strong> — chain-of-thought, few-shot, self-consistency, tree-of-thought</li>
+        <li><strong>RAG Systems</strong> — chunking, vector databases, embedding models, re-ranking, hybrid search</li>
+        <li><strong>AI Agents</strong> — function calling, tool use, ReAct, planning, multi-agent systems</li>
+        <li><strong>Inference Optimization</strong> — KV-cache, speculative decoding, vLLM, TensorRT-LLM, continuous batching</li>
+        <li><strong>Serving & Deployment</strong> — API design, load balancing, monitoring, cost optimization</li>
+        <li><strong>Frameworks</strong> — LangChain, LlamaIndex, Semantic Kernel, DSPy, CrewAI</li>
+        <li><strong>Guardrails & Safety</strong> — content filtering, jailbreak prevention, output validation</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">RAG</span><span class="tag">Agents</span><span class="tag">vLLM</span><span class="tag">LangChain</span><span class="tag">Deployment</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">📖 Prompt Engineering Guide</a>
+        <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">📄 RAG Paper</a>
+        <a href="https://python.langchain.com/docs/tutorials/rag/" target="_blank" rel="noopener">📖 LangChain RAG Tutorial</a>
+        <a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">⭐ LangGraph</a>
+        <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener">⭐ LlamaIndex</a>
+        <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">⭐ vLLM</a>
+        <a href="https://github.com/stanfordnlp/dspy" target="_blank" rel="noopener">⭐ DSPy</a>
+        <a href="https://github.com/NVIDIA/NeMo-Guardrails" target="_blank" rel="noopener">⭐ NeMo Guardrails</a>
+      </div>
+    </div>
+
+    <!-- PHASE 6 -->
+    <div class="phase phase-6">
+      <div class="dot"></div>
+      <span class="phase-num">Phase 6</span>
+      <h3>🔬 Frontier Research & Specialization</h3>
+      <p class="duration">⏱ Ongoing</p>
+      <ul>
+        <li><strong>Multimodal Models</strong> — vision-language (GPT-4V, LLaVA), audio, video understanding</li>
+        <li><strong>Reasoning & Planning</strong> — o1-style reasoning, chain-of-thought distillation, search + LLMs</li>
+        <li><strong>Long Context</strong> — context extension, ring attention, landmark attention, infinite context</li>
+        <li><strong>Efficient Models</strong> — distillation, pruning, NAS, small language models (SLMs)</li>
+        <li><strong>AI Safety & Alignment</strong> — Constitutional AI, RLAIF, interpretability, mechanistic interpretability</li>
+        <li><strong>Synthetic Data & Self-Improvement</strong> — self-play, self-instruct, evol-instruct</li>
+        <li><strong>World Models & Embodied AI</strong> — grounding, robotics integration, simulation</li>
+        <li><strong>Contributing to Open Source</strong> — publish papers, contribute to frameworks, build community</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Multimodal</span><span class="tag">Reasoning</span><span class="tag">Safety</span><span class="tag">Interpretability</span><span class="tag">Research</span>
+      </div>
+      <div class="phase-links">
+        <a href="https://github.com/haotian-liu/LLaVA" target="_blank" rel="noopener">⭐ LLaVA</a>
+        <a href="https://arxiv.org/abs/2309.11495" target="_blank" rel="noopener">📄 Mistral 7B Paper</a>
+        <a href="https://arxiv.org/abs/2312.11805" target="_blank" rel="noopener">📄 Mixtral MoE Paper</a>
+        <a href="https://transformer-circuits.pub/" target="_blank" rel="noopener">📖 Transformer Circuits (Anthropic)</a>
+        <a href="https://github.com/nnsight/nnsight" target="_blank" rel="noopener">⭐ nnsight (Interp)</a>
+        <a href="https://www.anthropic.com/research" target="_blank" rel="noopener">📖 Anthropic Research</a>
+        <a href="https://openai.com/research" target="_blank" rel="noopener">📖 OpenAI Research</a>
+        <a href="https://arxiv.org/list/cs.CL/recent" target="_blank" rel="noopener">📄 arXiv cs.CL Latest</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS MATRIX -->
+<section id="skills">
+  <h2 class="section-title">Skills Matrix</h2>
+  <p class="section-subtitle">Key competencies and their expected proficiency at each level</p>
+  <div class="skills-table-wrap">
+    <table class="skills-table">
+      <thead><tr><th>Skill</th><th>Beginner</th><th>Intermediate</th><th>Advanced</th><th>Expert</th><th class="bar-cell">Target</th></tr></thead>
+      <tbody>
+        <tr><td>Math for ML<br><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener">3B1B →</a></td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:75%;background:var(--accent)"></div></div></td></tr>
+        <tr><td>PyTorch / JAX<br><a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">Tutorials →</a></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:var(--accent3)"></div></div></td></tr>
+        <tr><td>Transformer Internals<br><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">Illustrated Guide →</a></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:var(--accent2)"></div></div></td></tr>
+        <tr><td>Training & Fine-tuning<br><a href="https://huggingface.co/blog/rlhf" target="_blank" rel="noopener">HF RLHF Guide →</a></td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:90%;background:var(--accent4)"></div></div></td></tr>
+        <tr><td>Prompt Engineering<br><a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">Prompting Guide →</a></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:var(--accent)"></div></div></td></tr>
+        <tr><td>RAG & Retrieval<br><a href="https://python.langchain.com/docs/tutorials/rag/" target="_blank" rel="noopener">LangChain RAG →</a></td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:85%;background:var(--accent3)"></div></div></td></tr>
+        <tr><td>Agent Systems<br><a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">LangGraph →</a></td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:85%;background:var(--accent2)"></div></div></td></tr>
+        <tr><td>MLOps & Deployment<br><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM →</a></td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:80%;background:var(--accent4)"></div></div></td></tr>
+        <tr><td>Research & Papers<br><a href="https://arxiv.org/list/cs.CL/recent" target="_blank" rel="noopener">arXiv cs.CL →</a></td><td>—</td><td>—</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:70%;background:var(--accent)"></div></div></td></tr>
+        <tr><td>Safety & Alignment<br><a href="https://transformer-circuits.pub/" target="_blank" rel="noopener">Transformer Circuits →</a></td><td>—</td><td>—</td><td>✅</td><td>✅</td><td class="bar-cell"><div class="bar-bg"><div class="bar-fill" style="width:65%;background:var(--accent2)"></div></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PROGRESS TRACKER -->
+<section id="progress">
+  <div class="progress-section">
+    <div class="progress-header">
+      <h3>📋 Progress Tracker</h3>
+      <div class="progress-overall">
+        <svg class="progress-ring" viewBox="0 0 80 80">
+          <circle class="bg" cx="40" cy="40" r="34"/>
+          <circle class="fg" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"/>
+        </svg>
+        <span class="progress-pct">0%</span>
+      </div>
+    </div>
+    <p style="color:var(--text-dim);font-size:.88rem;margin-bottom:1.2rem;">Check off milestones as you complete them. Progress is saved in your browser.</p>
+    <ul class="checklist" id="checklist">
+      <li><input type="checkbox" data-id="c1"><span>Complete linear algebra & calculus review</span></li>
+      <li><input type="checkbox" data-id="c2"><span>Finish Python & NumPy proficiency</span></li>
+      <li><input type="checkbox" data-id="c3"><span>Build a neural network from scratch (NumPy)</span></li>
+      <li><input type="checkbox" data-id="c4"><span>Complete PyTorch fundamentals</span></li>
+      <li><input type="checkbox" data-id="c5"><span>Study word embeddings (Word2Vec, GloVe)</span></li>
+      <li><input type="checkbox" data-id="c6"><span>Understand RNNs, LSTMs, and attention</span></li>
+      <li><input type="checkbox" data-id="c7"><span>Read "Attention Is All You Need" paper</span></li>
+      <li><input type="checkbox" data-id="c8"><span>Implement a Transformer from scratch</span></li>
+      <li><input type="checkbox" data-id="c9"><span>Fine-tune BERT on a classification task</span></li>
+      <li><input type="checkbox" data-id="c10"><span>Complete Karpathy's "Zero to Hero" series</span></li>
+      <li><input type="checkbox" data-id="c11"><span>Build GPT-2 from scratch in PyTorch</span></li>
+      <li><input type="checkbox" data-id="c12"><span>Study scaling laws (Chinchilla paper)</span></li>
+      <li><input type="checkbox" data-id="c13"><span>Understand distributed training (FSDP, DeepSpeed)</span></li>
+      <li><input type="checkbox" data-id="c14"><span>Study FlashAttention & efficient attention</span></li>
+      <li><input type="checkbox" data-id="c15"><span>Fine-tune a 7B model with LoRA/QLoRA</span></li>
+      <li><input type="checkbox" data-id="c16"><span>Understand RLHF and implement reward modeling</span></li>
+      <li><input type="checkbox" data-id="c17"><span>Study DPO and preference optimization</span></li>
+      <li><input type="checkbox" data-id="c18"><span>Master prompt engineering techniques</span></li>
+      <li><input type="checkbox" data-id="c19"><span>Build a RAG system with vector database</span></li>
+      <li><input type="checkbox" data-id="c20"><span>Build an AI agent with tool use</span></li>
+      <li><input type="checkbox" data-id="c21"><span>Deploy an LLM with vLLM or TGI</span></li>
+      <li><input type="checkbox" data-id="c22"><span>Study multimodal models (vision-language)</span></li>
+      <li><input type="checkbox" data-id="c23"><span>Read 20+ key LLM papers</span></li>
+      <li><input type="checkbox" data-id="c24"><span>Contribute to an open-source LLM project</span></li>
+      <li><input type="checkbox" data-id="c25"><span>Pre-train or deeply customize your own model</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>🧠 LLM Expert Roadmap — Keep learning, keep building. The field moves fast — so should you.</p>
+  <p style="margin-top:.5rem;">Last updated: March 2026</p>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0})">↑</button>
+
+<script src="js/mindmap.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
